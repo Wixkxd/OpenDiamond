@@ -34,7 +34,7 @@ WUPS_PLUGIN_NAME(PLUGIN_NAME);
 WUPS_PLUGIN_DESCRIPTION("Open-source Minecraft: Wii U Edition utility plugin");
 WUPS_PLUGIN_VERSION(OPEND_VER_STRING);
 WUPS_PLUGIN_AUTHOR(PLUGIN_AUTHOR);
-WUPS_PLUGIN_LICENSE("GPL-3.0-or-later");
+WUPS_PLUGIN_LICENSE("GPL-3.0-only");
 
 /**
     All of this defines can be used in ANY file.

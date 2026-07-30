@@ -1,44 +1,84 @@
 # OpenDiamond
 
-OpenDiamond is an open-source WUPS plugin for Minecraft: Wii U Edition.
+[日本語 README はこちら / Japanese README](README-ja.md)
 
-This repository contains only the local game and user-interface functionality. The following proprietary or hosted-service features have been removed:
+OpenDiamond is an open-source [WUPS](https://github.com/wiiu-env/WiiUPluginSystem) plugin for **Minecraft: Wii U Edition**. It builds only against the WUPS plugin target; there is no Cemu emulator target and no standalone ELF target in this project.
+
+## Scope and removed functionality
+
+This repository contains only local game and user-interface functionality. The following proprietary or hosted-service features have been removed from the upstream codebase this project descends from:
 
 - license activation and per-user product settings;
-- vendor server and crash-report uploads;
+- vendor/hosted server communication and crash-report uploads;
 - account/profile integration;
-- forum, friend-service, and public-game integration.
+- forum, public-game, and friend-service integration;
+- Lua scripting support;
+- code obfuscation.
 
-Minecraft's own gameplay networking remains available because it is part of the game functionality, not an OpenDiamond hosted service.
+Minecraft's own in-game gameplay networking (multiplayer sessions between players) remains available, because it is part of the game itself, not an OpenDiamond hosted service.
 
-## Branding
+## Requirements
 
-The application, storage identifiers, build targets, and output artifacts use the `OpenDiamond` name. The default accent and logo are neutral gray.
+- A devkitPro environment with `devkitPPC`, [WUT](https://github.com/devkitPro/wut), and [WiiUPluginSystem](https://github.com/wiiu-env/WiiUPluginSystem) installed, **or**
+- Docker, for the reproducible container build described below.
 
 ## Build
 
-Install a current devkitPro Wii U environment with WUT and WiiUPluginSystem. Set `DEVKITPRO` and `DEVKITPPC`, then build the plugin:
+### Docker (reproducible build, recommended)
 
-```powershell
-cmake -S wups -B build/wups -G Ninja -DCMAKE_TOOLCHAIN_FILE="$env:DEVKITPRO/cmake/WiiU.cmake"
-cmake --build build/wups
-```
-
-The repository also provides a reproducible Docker build:
-
-```powershell
+```sh
 docker build -t opendiamond-builder .
-docker run --rm -v "${PWD}:/project" -w /project opendiamond-builder make -C wups -j2
+docker run --rm -v "${PWD}:/project" -w /project opendiamond-builder make -j2
 ```
 
-The plugin output is `wups/OpenDiamond.wps`.
+### Local build
+
+With `DEVKITPRO` (and `DEVKITPPC`) set in your environment and WUT and WiiUPluginSystem installed:
+
+```sh
+make
+```
+
+Both paths produce the plugin at:
+
+```
+wups/OpenDiamond.wps
+```
+
+### Installation
+
+Copy `wups/OpenDiamond.wps` into the WUPS plugin directory used by your Aroma/WUPS environment (typically a `wiiu/environments/<environment>/plugins` path on the console's SD card). Consult your WUPS/Aroma environment's own documentation for the exact path, as this varies by setup and this project does not install or manage it for you.
 
 The repository does not include a private SDK, embedded credentials, or a bundled devkitPro installation.
 
+## Third-party libraries
+
+OpenDiamond's own source code is licensed under GPL-3.0-only. It builds on top of the following third-party components, each of which remains under its own license:
+
+| Library | Purpose | License / notice |
+|---|---|---|
+| [WiiUPluginSystem (WUPS)](https://github.com/wiiu-env/WiiUPluginSystem) | Plugin loader/API this project targets | [LGPL-3.0](libs/WiiUPluginSystem-main/LICENSE) |
+| [wut](https://github.com/devkitPro/wut) | Wii U homebrew toolchain headers/runtime | [zlib-style license](libs/wut-1.9.1/LICENSE.txt) |
+| OpenDiamond mc header library (`src/libs/mc`) | Project-local Minecraft: Wii U Edition ABI declarations and helpers | See [OPEND_VENDOR.md](src/libs/mc/OPEND_VENDOR.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for provenance and redistribution notes |
+| GHUI (`src/opend/ui/ghui`) | Project UI toolkit (an ImGui-derived fork) | Notices retained in source; not independently re-verified here |
+| Boost.Preprocessor (`src/boost`) | Preprocessor metaprogramming utilities | Boost Software License 1.0 |
+| [nlohmann/json](https://github.com/nlohmann/json) (`src/libs/json.hpp`) | JSON parsing | MIT |
+| [toml++](https://github.com/marzer/tomlplusplus) (`src/libs/toml.hpp`, `src/libs/toml`) | TOML parsing | MIT |
+| [zstd](https://github.com/facebook/zstd) (`src/libs/zstd`) | Compression | BSD-style / GPLv2 dual license, per included headers |
+| [stb_image / stb_image_write](https://github.com/nothings/stb) | Image loading/writing | Dual MIT / public domain |
+| [TinyXML-2](https://github.com/leethomason/tinyxml2) (`src/libs/tinyxml2.*`) | XML parsing | zlib license |
+| [opengametools ogt_vox](https://github.com/jpaver/opengametools) | Voxel (`.vox`) file reading/writing | MIT |
+| [BS::thread_pool](https://github.com/bshoshany/thread-pool) (`src/libs/thread_pool.hpp`) | Thread pool | MIT |
+| Hash implementations (`src/libs/hash_lib`) | Various hash algorithms | Mixed; see individual file headers for each algorithm's notice |
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the current redistribution-review inventory, including items that require verification before publishing binary releases.
+
 ## License
 
-OpenDiamond is distributed under the GNU General Public License, version 3 or later. See [LICENSE](LICENSE).
+OpenDiamond project code is licensed under the **GNU General Public License, version 3 only (GPL-3.0-only)**. See [LICENSE](LICENSE).
 
-Third-party code under `libs/` and vendored source directories retains its original license. Review those license files before redistribution. You are responsible for ensuring you have the right to use any game binaries, symbols, or platform SDK components required by your local build.
+Third-party components listed above remain under their own licenses; the project-level GPL does not replace them. Review the relevant license files before redistribution.
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the current redistribution review inventory.
+## Legal / non-affiliation
+
+OpenDiamond is not affiliated with, endorsed by, or sponsored by Mojang, Microsoft, or Nintendo. This repository does not include Minecraft game binaries, proprietary console SDK components, or any credentials. You are responsible for ensuring you have the right to use any game binaries, symbols, or platform SDK components required by your own local build.
