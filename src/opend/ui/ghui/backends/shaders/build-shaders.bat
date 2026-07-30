@@ -1,0 +1,1 @@
+.\latte-assembler assemble --psh=shader.psh --vsh=shader.vsh shader.gsh

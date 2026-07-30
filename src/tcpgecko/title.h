@@ -1,0 +1,43 @@
+#ifndef TCPGECKO_TITLE_H
+#define TCPGECKO_TITLE_H
+
+// System Applet Titles
+#define TITLE_ID_HOME_MENU 0x000500301001000A
+#define TITLE_ID_Error 0x000500301001100A
+#define TITLE_ID_INTERNET_BROWSER 0x000500301001200A
+#define TITLE_ID_NINTENDO_TVII 0x000500301001300A
+#define TITLE_ID_NINTENDO_ESHOP 0x000500301001400A
+#define TITLE_ID_FRIEND_LIST 0x000500301001500A
+#define TITLE_ID_MII_VERSE 0x000500301001600A
+#define TITLE_ID_WII_U_ELECTRONIC_MANUAL 0x000500301001700A
+#define TITLE_ID_DOWNLOAD_MANAGEMENT 0x000500301001800A
+#define TITLE_ID_MIIVERSE_POST_ALL 0x000500301001900A
+#define TITLE_ID_AOC_OVERLAY_APP 0x000500301001A10A
+#define TITLE_ID_AMIIBO_SETTINGS 0x000500301006D00A
+
+// System Application Titles
+#define TITLE_ID_Wii_U_Menu 0x0005001010040000
+#define TITLE_ID_SYSTEM_SETTINGS 0x0005001010047000
+#define TITLE_ID_MII_MAKER 0x000500101004A000
+
+// eShop and disc titles
+#define TITLE_ID_MINECRAFT_WII_U_EDITION_JPN 0x00050000101DBE00
+#define TITLE_ID_MINECRAFT_WII_U_EDITION_USA 0x00050000101D9D00
+#define TITLE_ID_MINECRAFT_WII_U_EDITION_EUR 0x00050000101D7500
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+bool isRunningTitleID(unsigned long long int japaneseTitleID);
+bool isRunningAllRegionTitleID(unsigned long long int allRegionTitleID[3]);
+bool isRunningAllowedTitleID();
+bool isMiiMakerTitle();
+void launchTitleID(unsigned long long int japaneseTitleID);
+void launchAllRegionTitleID(unsigned long long int allRegionTitleID[3]);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

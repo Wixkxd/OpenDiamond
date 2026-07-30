@@ -1,0 +1,203 @@
+#pragma once
+
+#include <string>
+#include <vector>
+#include <algorithm>
+#include <unordered_map>
+#include <libs/mc/client/Minecraft.hpp>
+#include <libs/mc/entity/player/ServerPlayer.hpp>
+#include <libs/mc/world/level/ServerLevel.hpp>
+#include <libs/mc/container/Inventory.hpp>
+#include <libs/mc/container/SimpleContainer.hpp>
+#include <libs/mc/container/AbstractContainerMenu.hpp>
+#include <libs/mc/item/ItemInstance.hpp>
+#include <libs/mc/network/server/MinecraftServer.hpp>
+#include <libs/mc/network/server/PlayerList.hpp>
+#include <libs/mc/internal/boost/shared_ptr.hpp>
+#include <opend/ui/ghui/ghui.h>
+#include <utils/logger.h>
+
+#include "../../../interfaces/module/OpenDModule.h"
+#include "../../MCHookEvent.h"
+
+class OpenD;
+
+class MCOpenInventory : public OpenDModule, public MCHookEvent
+{
+private:
+    mc_boost::shared_ptr<mc::ServerPlayer> targetPlayer;
+    mc_boost::shared_ptr<mc::SimpleContainer> currentContainer;
+    bool isOpenContainer = false;
+
+    mc::ServerGamePacketListenerImpl *ServerGamePacketListenerImpl_handleContainerClick_Hook_this;
+    // mc_boost::shared_ptr<mc::ServerboundContainerClickPacket> *ServerGamePacketListenerImpl_handleContainerClick_Hook_packet;
+    mc::Player *Player_reallyDrop_Hook_this;
+
+public:
+    MCOpenInventory(OpenD *opend)
+        : OpenDModule(opend, ("OpenInventory"), OPEN_D_MESSAGE_OPEN_DIAMOND, OPEN_D_TEXTURE_NULL)
+        , targetPlayer(nullptr)
+    {
+    }
+
+    void ModuleConfigMenu() override
+    {
+        OpenDModule::ModuleConfigMenu();
+
+        mc::MinecraftServer *server = mc::MinecraftServer::GetInstance();
+        if (!server || !server->playerList)
+        {
+            GHUI::BeginDisabled(true);
+            GHUI::Text("Server not available");
+            GHUI::EndDisabled();
+            return;
+        }
+
+        const char *preview = targetPlayer ? targetPlayer->getDisplayName().c_str() : "Select target player";
+
+        if (GHUI::BeginCombo("Target Player", preview))
+        {
+            for (auto player : server->playerList->players)
+            {
+                if (!player || player.get() == server->playerList->players[0].get())
+                    continue;
+
+                std::string name = player->getDisplayName();
+                bool selected = player.get() == targetPlayer.get();
+
+                if (GHUI::Selectable(name.c_str(), selected))
+                    targetPlayer = player;
+
+                if (selected)
+                    GHUI::SetItemDefaultFocus();
+            }
+            GHUI::EndCombo();
+        }
+    }
+
+    void SyncConfig(toml::table &config) override
+    {
+        OpenDModule::SyncConfig(config);
+    }
+
+    void Main() override
+    {
+        if (!IsActive())
+            return;
+        DisableActive();
+
+        if (isOpenContainer)
+            return;
+        
+        mc::MinecraftServer *server = mc::MinecraftServer::GetInstance();
+        if (!server) return;
+        mc::PlayerList *playerList = server->playerList;
+        if (!playerList) return;
+        
+        constexpr int CONTAINER_SIZE = 9 * 6;
+        mc::SimpleContainer *cont = mc::SimpleContainer::__ct(nullptr, 0, 0, L"OpenInventory", CONTAINER_SIZE);
+        if (!cont)
+            return;
+        currentContainer = cont->toShared();
+        SyncContainer();
+
+        playerList->players[0]->openContainer(&currentContainer->container);
+        isOpenContainer = true;
+    }
+
+    int InventoryToSimpleContainer(int slot)
+    {
+        if (slot >= 9 && slot <= 35)  // インベントリ
+            return slot - 9;          // 0~26
+        if (slot >= 0 && slot <= 8)   // ホットバー
+            return 27 + slot;         // 27~35
+        if (slot >= 36 && slot <= 39) // アーマー
+            return 36 + (slot - 36);  // 36~39
+        if (slot == 40)               // オフハンド
+            return 40;                // 40
+        return -1;
+    }
+
+    void SyncContainer()
+    {
+        mc::Inventory *inventory = targetPlayer->inventory;
+        
+        for (int slot = 0; slot < inventory->getContainerSize(); slot++)
+        {
+            mc_boost::shared_ptr<mc::ItemInstance> item;
+            inventory->getItem(item, slot);
+            int mappedSlot = InventoryToSimpleContainer(slot);
+            if (mappedSlot >= 0) currentContainer->setItem(mappedSlot, item->copy());
+        }
+    }
+
+    void SyncInventory()
+    {
+        mc::Inventory *inventory = targetPlayer->inventory;
+        
+        for (int slot = 0; slot < inventory->getContainerSize(); slot++)
+        {
+            mc_boost::shared_ptr<mc::ItemInstance> item;
+            int mappedSlot = InventoryToSimpleContainer(slot);
+            if (mappedSlot >= 0) currentContainer->getItem(item, mappedSlot);
+            inventory->setItem(slot, item);
+        }
+    }
+
+    void ServerGamePacketListenerImpl_handleContainerClose_Hook_GetArg(
+        mc::ServerGamePacketListenerImpl *this_, 
+        mc_boost::shared_ptr<mc::ServerboundContainerClosePacket> *packet) override
+    {
+        mc::MinecraftServer *server = mc::MinecraftServer::GetInstance();
+        if (!server) return;
+        mc::PlayerList *playerList = server->playerList;
+        if (!playerList) return;
+        mc_boost::shared_ptr<mc::ServerPlayer> hostPlayer = playerList->players[0];
+        
+        if (!this_->player)
+            return;
+        
+        if (isOpenContainer && hostPlayer.get() == this_->player.get())
+            isOpenContainer = false;
+    }
+
+    void ServerGamePacketListenerImpl_handleContainerClick_Hook_GetArg(
+        mc::ServerGamePacketListenerImpl *this_, 
+        mc_boost::shared_ptr<mc::ServerboundContainerClickPacket> *packet) 
+    {
+        ServerGamePacketListenerImpl_handleContainerClick_Hook_this = this_;
+        // ServerGamePacketListenerImpl_handleContainerClick_Hook_packet = packet;
+    }
+    void ServerGamePacketListenerImpl_handleContainerClick_Hook_EndCall() 
+    {
+        auto this_ = ServerGamePacketListenerImpl_handleContainerClick_Hook_this;
+        // auto packet = *ServerGamePacketListenerImpl_handleContainerClick_Hook_packet;
+
+        if (!isOpenContainer)
+            return;
+        
+        mc::MinecraftServer *server = mc::MinecraftServer::GetInstance();
+        if (!server) return;
+        mc::PlayerList *playerList = server->playerList;
+        if (!playerList) return;
+        mc_boost::shared_ptr<mc::ServerPlayer> hostPlayer = playerList->players[0];
+        
+        if (!this_->player || !targetPlayer)
+            return;
+        
+        if (this_->player.get() == hostPlayer.get())
+            SyncInventory();
+        if (this_->player.get() == targetPlayer.get())
+            SyncContainer();
+    }
+
+    void Player_reallyDrop_Hook_GetArg(mc::Player *this_, int arg1, mc_boost::shared_ptr<mc::ItemEntity> *droppedItem) override
+    {
+        Player_reallyDrop_Hook_this = this_;
+    }
+    void Player_reallyDrop_Hook_EndCall() override
+    {
+        if (Player_reallyDrop_Hook_this == targetPlayer.get())
+            SyncContainer();
+    }
+};

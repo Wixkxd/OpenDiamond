@@ -1,0 +1,481 @@
+#include "shared_ptr.hpp"
+
+#define DEFINE_DYNAMIC_POINTER_CAST(Addr, To, From)                         \
+    template<>                                                              \
+    shared_ptr<To>                                                          \
+    dynamic_pointer_cast<To, From>(const shared_ptr<From> &src)             \
+    {                                                                       \
+        shared_ptr<To> dst;                                                 \
+        ((void(*)(shared_ptr<To>&,const shared_ptr<From>&))Addr)(dst, src); \
+        return dst;                                                         \
+    }
+
+#define DEFINE_STATIC_POINTER_CAST(Addr, To, From)                          \
+    template<>                                                              \
+    shared_ptr<To>                                                          \
+    static_pointer_cast<To, From>(const shared_ptr<From> &src)              \
+    {                                                                       \
+        shared_ptr<To> dst;                                                 \
+        ((void(*)(shared_ptr<To>&,const shared_ptr<From>&))Addr)(dst, src); \
+        return dst;                                                         \
+    }
+
+namespace mc
+{
+
+class AbstractChestedHorse;
+class AbstractClientPlayer;
+class AbstractHorse;
+class AbstractIllager;
+class AbstractSkeleton;
+class AgableMob;
+class Animal;
+class AreaEffectCloud;
+class ArmorStand;
+class Arrow;
+class BannerBlockEntity;
+class Bat;
+class BeaconBlockEntity;
+class BedBlockEntity;
+class BlockEntity;
+class Boat;
+class BrewingStandBlockEntity;
+class CauldronBlockEntity;
+class ChestBlockEntity;
+class Chicken;
+class ClientboundAddMobPacket;
+class ClientboundCooldownPacket;
+class ClientboundMapItemDataPacket;
+class ClientboundMoveEntityPacket;
+class ClientboundRotateHeadPacket;
+class ClientboundSetEntityLinkPacket;
+class ClientboundSetEntityMotionPacket;
+class ClientboundSetEquippedItemPacket;
+class ClientboundTeleportEntityPacket;
+class ClientboundUpdateMobEffectPacket;
+class CommandBlockEntity;
+class CommandSender;
+class ComparatorBlockEntity;
+class CompoundContainer;
+class ConduitBlockEntity;
+class Container;
+class Creature;
+class Creeper;
+class DispenserBlockEntity;
+class Dolphin;
+class DragonFireball;
+class Drowned;
+class EnchantmentTableEntity;
+class EnderChestBlockEntity;
+class EnderCrystal;
+class EnderDragon;
+class EnderMan;
+class Entity;
+class EvocationFangs;
+class ExperienceOrb;
+class FallingBlockEntity;
+class Fireball;
+class FireworksRocketEntity;
+class Fish;
+class FishingHook;
+class FlowerPotBlockEntity;
+class FurnaceBlockEntity;
+class Ghast;
+class GhostPlayer;
+class Guardian;
+class HangingEntity;
+class HopperBlockEntity;
+class Horse;
+class IllusionIllager;
+class InteractionObject;
+class Inventory;
+class ItemEntity;
+class ItemFrame;
+class LeashFenceKnotEntity;
+class LightningBolt;
+class LivingEntity;
+class Llama;
+class LocalPlayer;
+class LockableContainer;
+class MagmaCube;
+class MapItemSavedData;
+class Merchant;
+class Minecart;
+class MinecartChest;
+class MinecartCommandBlock;
+class MinecartContainer;
+class MinecartHopper;
+class MinecartTNT;
+class Mob;
+class MobSpawnerBlockEntity;
+class Monster;
+class MoveEntityPacketSmall;
+class MultiEntityMob;
+class MultiEntityMobPart;
+class MultiplayerLocalPlayer;
+class MusicBlockEntity;
+class Nameable;
+class Npc;
+class Ocelot;
+class OwnableEntity;
+class Packet;
+class Painting;
+class Parrot;
+class PathfinderMob;
+class Pig;
+class PigZombie;
+class PistonMovingBlockEntity;
+class Player;
+class PlayerEnderChestContainer;
+class PlayerRideableJumping;
+class PolarBear;
+class PrimedTnt;
+class Projectile;
+class Pufferfish;
+class Rabbit;
+class SavedData;
+class ServerboundClientCommandPacket;
+class ServerboundPlayerActionPacket;
+class ServerPlayer;
+class Sheep;
+class Shulker;
+class ShulkerBoxBlockEntity;
+class ShulkerBullet;
+class SignBlockEntity;
+class SkullBlockEntity;
+class Slime;
+class SnowMan;
+class SpectralArrow;
+class SpellcasterIllager;
+class Squid;
+class StructureFeatureSavedData;
+class TamableAnimal;
+class TheEndGatewayEntity;
+class TheEndPortalBlockEntity;
+class ThrownEnderpearl;
+class ThrownPotion;
+class ThrownTrident;
+class TippableArrow;
+class TropicalFish;
+class Turtle;
+class Vex;
+class Villager;
+class VillagerGolem;
+class Villages;
+class VindicationIllager;
+class WaterAnimal;
+class Witch;
+class WitherBoss;
+class WitherSkeleton;
+class WitherSkull;
+class Wolf;
+class WorldlyContainer;
+class Zombie;
+class ZombieVillager;
+
+} // namespace mc
+
+namespace mc_boost
+{
+
+#pragma region dynamic_pointer_cast
+DEFINE_DYNAMIC_POINTER_CAST(0x020B640C, mc::BeaconBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x020B6B88, mc::Mob, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x020B6CBC, mc::LivingEntity, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x020B7C94, mc::Container, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x020B8360, mc::PathfinderMob, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x020B8494, mc::Nameable, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x020B85C8, mc::Player, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x020B8F20, mc::Entity, mc::Projectile);
+DEFINE_DYNAMIC_POINTER_CAST(0x020B9054, mc::BannerBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x021AB7D4, mc::ChestBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x021ABBF0, mc::BrewingStandBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x021AC374, mc::HangingEntity, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x021AD3B4, mc::ServerPlayer, mc::Player);
+DEFINE_DYNAMIC_POINTER_CAST(0x021AD630, mc::Animal, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x021AE444, mc::AreaEffectCloud, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x022092DC, mc::ClientboundMoveEntityPacket, mc::Packet);
+DEFINE_DYNAMIC_POINTER_CAST(0x02209410, mc::ClientboundRotateHeadPacket, mc::Packet);
+DEFINE_DYNAMIC_POINTER_CAST(0x022099F8, mc::CompoundContainer, mc::Container);
+DEFINE_DYNAMIC_POINTER_CAST(0x02209B2C, mc::LocalPlayer, mc::Player);
+DEFINE_DYNAMIC_POINTER_CAST(0x02285B90, mc::ClientboundSetEntityLinkPacket, mc::Packet);
+DEFINE_DYNAMIC_POINTER_CAST(0x02285CC4, mc::ClientboundSetEntityMotionPacket, mc::Packet);
+DEFINE_DYNAMIC_POINTER_CAST(0x02285DF8, mc::ItemFrame, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02285F2C, mc::Entity, mc::ItemFrame);
+DEFINE_DYNAMIC_POINTER_CAST(0x02286020, mc::ClientboundSetEquippedItemPacket, mc::Packet);
+DEFINE_DYNAMIC_POINTER_CAST(0x02286154, mc::ClientboundTeleportEntityPacket, mc::Packet);
+DEFINE_DYNAMIC_POINTER_CAST(0x02286288, mc::ClientboundUpdateMobEffectPacket, mc::Packet);
+DEFINE_DYNAMIC_POINTER_CAST(0x02286B18, mc::ServerPlayer, mc::CommandSender);
+DEFINE_DYNAMIC_POINTER_CAST(0x022872F4, mc::CommandBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02287AD0, mc::ComparatorBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x022884CC, mc::Creeper, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x0230CF10, mc::Container, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x0230D6EC, mc::DispenserBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x0230F364, mc::Mob, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x023EA1D8, mc::CommandSender, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x023EA5B8, mc::MultiEntityMob, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x023EB3C8, mc::EnchantmentTableEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x023EB4FC, mc::EnderChestBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x023EBD00, mc::EnderCrystal, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02472580, mc::FlowerPotBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x024726B4, mc::FurnaceBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02474560, mc::Player, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x025336B8, mc::ItemEntity, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x025339D8, mc::TamableAnimal, mc::PathfinderMob);
+DEFINE_DYNAMIC_POINTER_CAST(0x02533B0C, mc::HopperBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02534430, mc::ChestBlockEntity, mc::Container);
+DEFINE_DYNAMIC_POINTER_CAST(0x02534564, mc::WorldlyContainer, mc::Container);
+DEFINE_DYNAMIC_POINTER_CAST(0x02535334, mc::Entity, mc::CommandSender);
+DEFINE_DYNAMIC_POINTER_CAST(0x0260892C, mc::LivingEntity, mc::Player);
+DEFINE_DYNAMIC_POINTER_CAST(0x0260A3A0, mc::LeashFenceKnotEntity, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x0260B5BC, mc::Entity, mc::Player);
+DEFINE_DYNAMIC_POINTER_CAST(0x0260B6B0, mc::Villager, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x0260B7E4, mc::Villager, mc::AgableMob);
+DEFINE_DYNAMIC_POINTER_CAST(0x026CBA18, mc::Container, mc::Inventory);
+DEFINE_DYNAMIC_POINTER_CAST(0x026CBCDC, mc::MusicBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x026CD4DC, mc::Arrow, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x026CDE34, mc::MoveEntityPacketSmall, mc::Packet);
+DEFINE_DYNAMIC_POINTER_CAST(0x026CF45C, mc::ServerPlayer, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x027D5FF4, mc::TamableAnimal, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x027D62E4, mc::Entity, mc::MultiEntityMob);
+DEFINE_DYNAMIC_POINTER_CAST(0x027D6418, mc::Monster, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x027D68B0, mc::PistonMovingBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x027D73DC, mc::Ocelot, mc::Animal);
+DEFINE_DYNAMIC_POINTER_CAST(0x027D7510, mc::PigZombie, mc::PathfinderMob);
+DEFINE_DYNAMIC_POINTER_CAST(0x02873E38, mc::SavedData, mc::MapItemSavedData);
+DEFINE_DYNAMIC_POINTER_CAST(0x02873F2C, mc::SavedData, mc::Villages);
+DEFINE_DYNAMIC_POINTER_CAST(0x02874020, mc::SavedData, mc::StructureFeatureSavedData);
+DEFINE_DYNAMIC_POINTER_CAST(0x028D2A68, mc::Sheep, mc::AgableMob);
+DEFINE_DYNAMIC_POINTER_CAST(0x028D2B9C, mc::Sheep, mc::Animal);
+DEFINE_DYNAMIC_POINTER_CAST(0x028D40E0, mc::ServerboundClientCommandPacket, mc::ServerboundClientCommandPacket);
+DEFINE_DYNAMIC_POINTER_CAST(0x028D41D4, mc::ShulkerBoxBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02983BF8, mc::SkullBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02984060, mc::SignBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02985D5C, mc::MultiplayerLocalPlayer, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02A15B00, mc::StructureFeatureSavedData, mc::SavedData);
+DEFINE_DYNAMIC_POINTER_CAST(0x02A17AD0, mc::OwnableEntity, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02A17C04, mc::ServerPlayer, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02A17ED8, mc::VillagerGolem, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02AD4620, mc::Merchant, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02CE86F4, mc::Container, mc::ChestBlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02D70E4C, mc::Inventory, mc::Container);
+DEFINE_DYNAMIC_POINTER_CAST(0x02D70F80, mc::MobSpawnerBlockEntity, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02D71FF8, mc::Painting, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x02F15DC0, mc::Player, mc::MultiplayerLocalPlayer);
+DEFINE_DYNAMIC_POINTER_CAST(0x02F15F48, mc::InteractionObject, mc::Container);
+DEFINE_DYNAMIC_POINTER_CAST(0x02FCBE88, mc::Container, mc::MinecartHopper);
+DEFINE_DYNAMIC_POINTER_CAST(0x02FCD670, mc::ArmorStand, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x0309092C, mc::Bat, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x030915D0, mc::Boat, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x03091BDC, mc::EnderMan, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x03092728, mc::MultiplayerLocalPlayer, mc::Player);
+DEFINE_DYNAMIC_POINTER_CAST(0x0309285C, mc::LocalPlayer, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x03092B7C, mc::AbstractClientPlayer, mc::Player);
+DEFINE_DYNAMIC_POINTER_CAST(0x030E0B24, mc::Creeper, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x030E1160, mc::Villages, mc::SavedData);
+DEFINE_DYNAMIC_POINTER_CAST(0x030E13DC, mc::EnderDragon, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x030E1ADC, mc::AbstractClientPlayer, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x030E1DFC, mc::EnderDragon, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x03159324, mc::Creature, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x03159630, mc::Guardian, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x032455BC, mc::Minecart, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x0324658C, mc::PlayerRideableJumping, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x032466C0, mc::LocalPlayer, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x03332FEC, mc::Ocelot, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x03333764, mc::Pig, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x0333463C, mc::Npc, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x03334CA8, mc::SignBlockEntity, mc::SignBlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x03334D9C, mc::LockableContainer, mc::Container);
+DEFINE_DYNAMIC_POINTER_CAST(0x03334ED0, mc::PlayerEnderChestContainer, mc::Container);
+DEFINE_DYNAMIC_POINTER_CAST(0x03335004, mc::LockableContainer, mc::BlockEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x03335654, mc::Rabbit, mc::Entity);
+DEFINE_DYNAMIC_POINTER_CAST(0x03335788, mc::Rabbit, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x03335960, mc::Sheep, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x0338351C, mc::SnowMan, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x033E2C70, mc::ClientboundAddMobPacket, mc::Packet);
+DEFINE_DYNAMIC_POINTER_CAST(0x033E372C, mc::VillagerGolem, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x033E3A4C, mc::WitherBoss, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x033E3C24, mc::Wolf, mc::LivingEntity);
+DEFINE_DYNAMIC_POINTER_CAST(0x033E3D58, mc::Zombie, mc::Entity);
+#pragma endregion
+
+#pragma region static_pointer_cast
+DEFINE_STATIC_POINTER_CAST(0x020B61D0, mc::Player, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x020B677C, mc::AgableMob, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x020B6820, mc::ServerPlayer, mc::Player);
+DEFINE_STATIC_POINTER_CAST(0x020B68C4, mc::Animal, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x020B6A40, mc::AbstractHorse, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x020B6AE4, mc::LivingEntity, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x020B6DF0, mc::Mob, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x020B7200, mc::BedBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x020B72A4, mc::BannerBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x020B9188, mc::Arrow, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x020B922C, mc::ServerPlayer, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x020B92D0, mc::PathfinderMob, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x020B969C, mc::Mob, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x020B9A1C, mc::Player, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x020B9AC0, mc::Minecart, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x021AAFEC, mc::FireworksRocketEntity, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x021AC2D0, mc::LocalPlayer, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x021AD4E8, mc::ConduitBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x021AD58C, mc::AreaEffectCloud, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x021AE578, mc::ChestBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x02208FE4, mc::Pig, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x02209088, mc::Zombie, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x0220912C, mc::CauldronBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x022098B0, mc::ClientboundMapItemDataPacket, mc::Packet);
+DEFINE_STATIC_POINTER_CAST(0x02209954, mc::ClientboundCooldownPacket, mc::ClientboundCooldownPacket);
+DEFINE_STATIC_POINTER_CAST(0x022869D0, mc::ServerboundPlayerActionPacket, mc::Packet);
+DEFINE_STATIC_POINTER_CAST(0x02286A74, mc::Entity, mc::ItemFrame);
+DEFINE_STATIC_POINTER_CAST(0x0230C1C8, mc::DispenserBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x0230CE6C, mc::MinecartCommandBlock, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x0230F2C0, mc::Sheep, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x0230FBCC, mc::AbstractHorse, mc::Animal);
+DEFINE_STATIC_POINTER_CAST(0x023EA6EC, mc::EnderDragon, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x023EB13C, mc::PrimedTnt, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x023EB6A0, mc::TheEndGatewayEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x023EBC5C, mc::EnderCrystal, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x023EE6D4, mc::Player, mc::Player);
+DEFINE_STATIC_POINTER_CAST(0x023EE7F0, mc::Vex, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x023EE894, mc::Sheep, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x023EE948, mc::TamableAnimal, mc::Mob);
+DEFINE_STATIC_POINTER_CAST(0x023EE9EC, mc::AbstractHorse, mc::Mob);
+DEFINE_STATIC_POINTER_CAST(0x02471D90, mc::FurnaceBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x024724DC, mc::FlowerPotBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x02472E90, mc::FishingHook, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x024744BC, mc::Boat, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x025322A0, mc::HopperBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x025334CC, mc::ItemFrame, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x025337EC, mc::ItemEntity, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x02533890, mc::HangingEntity, mc::Painting);
+DEFINE_STATIC_POINTER_CAST(0x02533934, mc::HangingEntity, mc::ItemFrame);
+// DEFINE_STATIC_POINTER_CAST(0x025342E8, mc::JukeboxBlock::Entity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x0253438C, mc::AbstractChestedHorse, mc::AbstractHorse);
+DEFINE_STATIC_POINTER_CAST(0x02534698, mc::Horse, mc::AgableMob);
+DEFINE_STATIC_POINTER_CAST(0x0253473C, mc::Horse, mc::AbstractHorse);
+DEFINE_STATIC_POINTER_CAST(0x026081B8, mc::Llama, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x0260842C, mc::Entity, mc::Player);
+DEFINE_STATIC_POINTER_CAST(0x02608888, mc::Wolf, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x02609F9C, mc::Fireball, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x0260A4D4, mc::MapItemSavedData, mc::SavedData);
+DEFINE_STATIC_POINTER_CAST(0x0260B288, mc::Llama, mc::Animal);
+DEFINE_STATIC_POINTER_CAST(0x0260B32C, mc::Llama, mc::AgableMob);
+DEFINE_STATIC_POINTER_CAST(0x0260B3D0, mc::Wolf, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x026CBB0C, mc::MinecartChest, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x026CBBB0, mc::MinecartHopper, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x026CDD90, mc::MinecartContainer, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x026CE274, mc::MobSpawnerBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x026CE4A0, mc::ServerPlayer, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x026CF8C4, mc::MultiEntityMobPart, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x027D6128, mc::Horse, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x027D6240, mc::TamableAnimal, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x027D7E10, mc::PolarBear, mc::PathfinderMob);
+DEFINE_STATIC_POINTER_CAST(0x027D7EB4, mc::PolarBear, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x0287204C, mc::Pig, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x028720F0, mc::Rabbit, mc::AgableMob);
+DEFINE_STATIC_POINTER_CAST(0x028D27DC, mc::ShulkerBoxBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x02983FBC, mc::Entity, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x02984194, mc::SkullBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x02984238, mc::SignBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x029866D4, mc::Creeper, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x02986778, mc::TippableArrow, mc::Arrow);
+DEFINE_STATIC_POINTER_CAST(0x02A15390, mc::ThrownEnderpearl, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x02A17D38, mc::WaterAnimal, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x02A18154, mc::ThrownTrident, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x02AD4EDC, mc::Villager, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x02AD4F80, mc::Villager, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x02AD5024, mc::Wolf, mc::Animal);
+DEFINE_STATIC_POINTER_CAST(0x02AD50C8, mc::AbstractHorse, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x02AD52B4, mc::WitherSkeleton, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x02AD5358, mc::WitherBoss, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x02C10B74, mc::GhostPlayer, mc::Player);
+DEFINE_STATIC_POINTER_CAST(0x02FCD7A4, mc::ArmorStand, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x02FCD848, mc::ArmorStand, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x03090A60, mc::Bat, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x03090B04, mc::BeaconBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x030923DC, mc::Chicken, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x03092990, mc::Slime, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x03092A34, mc::Guardian, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x03092AD8, mc::MultiplayerLocalPlayer, mc::MultiplayerLocalPlayer);
+DEFINE_STATIC_POINTER_CAST(0x030E034C, mc::LocalPlayer, mc::Player);
+DEFINE_STATIC_POINTER_CAST(0x030E0A80, mc::Creeper, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x030E1294, mc::Dolphin, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x030E1338, mc::DragonFireball, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x030E1510, mc::Drowned, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x030E15B4, mc::Drowned, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x030E1C10, mc::EnchantmentTableEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x030E1CB4, mc::EnderChestBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x030E1D58, mc::EnderDragon, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x030E1F30, mc::EnderMan, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x03157D10, mc::Animal, mc::Mob);
+DEFINE_STATIC_POINTER_CAST(0x03158390, mc::Player, mc::MultiplayerLocalPlayer);
+DEFINE_STATIC_POINTER_CAST(0x03158434, mc::Animal, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x031584D8, mc::Ghast, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x0315857C, mc::FallingBlockEntity, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x03158620, mc::ExperienceOrb, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x031586C4, mc::Horse, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x03158768, mc::LivingEntity, mc::Guardian);
+DEFINE_STATIC_POINTER_CAST(0x0315880C, mc::Fish, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x031588B0, mc::SpellcasterIllager, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x03158954, mc::EvocationFangs, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x031589F8, mc::IllusionIllager, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x03158A9C, mc::IllusionIllager, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x0315958C, mc::AbstractIllager, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x03245938, mc::PistonMovingBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x03246138, mc::LivingEntity, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x03246D48, mc::MagmaCube, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x03246DEC, mc::LightningBolt, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x03246E90, mc::Llama, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x03246F34, mc::AbstractChestedHorse, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x03333120, mc::Ocelot, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033331C4, mc::Ocelot, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x033334D4, mc::Painting, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x03333578, mc::Parrot, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x0333361C, mc::MultiplayerLocalPlayer, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033336C0, mc::Parrot, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x03333898, mc::PigZombie, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033342E0, mc::Villages, mc::SavedData);
+DEFINE_STATIC_POINTER_CAST(0x03335478, mc::LivingEntity, mc::Player);
+DEFINE_STATIC_POINTER_CAST(0x033355B0, mc::Pufferfish, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033358BC, mc::Rabbit, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x0338271C, mc::Shulker, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033827C0, mc::Shulker, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x03382ABC, mc::ShulkerBullet, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x03383330, mc::AbstractSkeleton, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x033833D4, mc::AbstractSkeleton, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x03383478, mc::Slime, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x03383650, mc::Squid, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x033E2764, mc::TheEndPortalBlockEntity, mc::BlockEntity);
+DEFINE_STATIC_POINTER_CAST(0x033E2808, mc::ThrownPotion, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033E28AC, mc::TippableArrow, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033E2950, mc::MinecartTNT, mc::Minecart);
+DEFINE_STATIC_POINTER_CAST(0x033E306C, mc::SpectralArrow, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033E3110, mc::LeashFenceKnotEntity, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033E31B4, mc::MinecartTNT, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033E349C, mc::TropicalFish, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x033E3540, mc::TropicalFish, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033E35E4, mc::Turtle, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033E3688, mc::VillagerGolem, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x033E3860, mc::VindicationIllager, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x033E3904, mc::Witch, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x033E39A8, mc::WitherBoss, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x033E3B80, mc::WitherSkull, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033E3E8C, mc::Zombie, mc::LivingEntity);
+DEFINE_STATIC_POINTER_CAST(0x033E3F30, mc::ZombieVillager, mc::Entity);
+DEFINE_STATIC_POINTER_CAST(0x033E3FD4, mc::ZombieVillager, mc::LivingEntity);
+
+template<typename T, typename U>
+shared_ptr<T> static_pointer_cast(const shared_ptr<U> &r)
+{
+    shared_ptr<T> result;
+    result.init(static_cast<T*>(r.get()), r.detail);
+
+    if (result.detail)
+        result.detail->use_count++;
+
+    return result;
+}
+
+#pragma endregion
+
+} // namespace mc_boost

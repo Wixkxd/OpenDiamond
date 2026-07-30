@@ -1,0 +1,69 @@
+#pragma once
+#include <libs/mc/client/Minecraft.hpp>
+#include <libs/mc/item/Items.hpp>
+#include <libs/mc/item/ItemInstance.hpp>
+#include <libs/mc/container/Inventory.hpp>
+#include <libs/mc/entity/player/MultiplayerLocalPlayer.hpp>
+#include <libs/mc/network/listener/ClientPacketListener.hpp>
+#include <libs/mc/network/packet/serverbound/ServerboundContainerClickPacket.hpp>
+
+#include "../../../interfaces/module/OpenDToggleModule.h"
+
+class OpenD;
+
+class MCAutoTotem : public OpenDToggleModule
+{
+public:
+    MCAutoTotem(OpenD *opend)
+        : OpenDToggleModule(opend, ("AutoTotem"), OPEN_D_MESSAGE_ITEM_AUTO_TOTEM, OPEN_D_TEXTURE_NULL)
+    {
+    }
+
+    void SendClickPacket(mc::ClientPacketListener *listener, int slot, 
+                         const mc_boost::shared_ptr<mc::ItemInstance> &item) const
+    {
+        if (slot <= 8)
+            slot += 36;
+        
+        mc_boost::shared_ptr<mc::Packet> packet(mc::ServerboundContainerClickPacket::__ct(
+            nullptr, 0, slot, 0, mc::ServerboundContainerClickPacket::ClickType::TAKE, item, 0));
+        listener->send(packet);
+        packet->deletePacket();
+    }
+
+    void Main() override
+    {
+        if (!IsEnable())
+            return;
+    
+        mc::Minecraft *minecraft = mc::Minecraft::GetInstance();
+        if (!minecraft)
+            return;
+
+        mc_boost::shared_ptr<mc::MultiplayerLocalPlayer> me = minecraft->thePlayer;
+        if (!me)
+            return;
+        
+        mc::ClientPacketListener *listener = me->packetListener;
+        if (!listener)
+            return;
+
+        mc::Inventory *inventory = me->inventory;
+        
+        bool heldTotem = inventory->offHand()->getItem() == mc::Items::TOTEM_OF_UNDYING;
+        if (heldTotem)
+            return;
+
+        mc_boost::shared_ptr<mc::ItemInstance> totem =
+            mc::ItemInstance::__ct(nullptr, mc::Items::TOTEM_OF_UNDYING);
+        
+        if (int slot = inventory->findSlotMatchingItem(totem, false); slot != -1)
+        {
+            constexpr int OFFHAND_SLOT = 45;
+
+            SendClickPacket(listener, slot, totem);
+            SendClickPacket(listener, OFFHAND_SLOT, totem);
+            SendClickPacket(listener, slot, totem);
+        }
+    }
+};

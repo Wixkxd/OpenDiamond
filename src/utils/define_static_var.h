@@ -1,0 +1,1 @@
+#define DEFINE_STATIC_VAR(type, name, addr) static inline type name = (type) addr;

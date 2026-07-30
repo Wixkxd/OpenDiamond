@@ -1,0 +1,11 @@
+.git
+build
+build-*
+build_ninja
+**/build
+**/*.o
+**/*.d
+**/*.elf
+**/*.wps
+**/*.map
+*.log

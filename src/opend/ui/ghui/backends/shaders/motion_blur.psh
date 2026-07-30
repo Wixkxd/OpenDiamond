@@ -1,0 +1,41 @@
+; $MODE = "UniformRegister"
+
+; $NUM_SPI_PS_INPUT_CNTL = 2
+; Frag_UV R0
+; $SPI_PS_INPUT_CNTL[0].SEMANTIC = 0
+; $SPI_PS_INPUT_CNTL[0].DEFAULT_VAL = 1
+; Velocity R1
+; $SPI_PS_INPUT_CNTL[1].SEMANTIC = 1
+; $SPI_PS_INPUT_CNTL[1].DEFAULT_VAL = 1
+
+; $SAMPLER_VARS[0].name = "colorTexture"
+; $SAMPLER_VARS[0].type = "SAMPLER2D"
+; $SAMPLER_VARS[0].location = 0
+; $SAMPLER_VARS[1].name = "velocityTexture"
+; $SAMPLER_VARS[1].type = "SAMPLER2D"
+; $SAMPLER_VARS[1].location = 1
+
+00 TEX: ADDR(48) CNT(1) VALID_PIX
+    0  SAMPLE R2, R0.xy01, t0, s0
+
+01 TEX: ADDR(52) CNT(1) VALID_PIX
+    0  SAMPLE R3, R0.xy01, t1, s1
+
+02 ALU: ADDR(32) CNT(4)
+    1  x: MUL R4.x, R3.x, R3.w
+       y: MUL R4.y, R3.y, R3.w
+       z: MOV R4.z, 0.0
+       w: MOV R4.w, 0.0
+
+03 TEX: ADDR(56) CNT(1) VALID_PIX
+    0  SAMPLE R5, R0.xy01 - R4.xy01, t0, s0
+
+04 ALU: ADDR(40) CNT(4)
+    1  x: ADD R6.x, R2.x, R5.x
+       y: ADD R6.y, R2.y, R5.y
+       z: ADD R6.z, R2.z, R5.z
+       w: MUL R6.w, 0.5, (R2.w + R5.w)
+
+05 EXP_DONE: PIX0, R6
+
+END_OF_PROGRAM

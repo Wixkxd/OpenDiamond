@@ -1,0 +1,28 @@
+{
+    "remotePath": "/fs/vol/external01/PinkDiamond/",
+    "host": "192.168.3.2",
+    "username": "anonymous",
+    "password": "anonymous",
+    "port": 21,
+    "secure": false,
+    "protocol": "ftp",
+    "uploadOnSave": true,
+    "passive": false,
+    "debug": false,
+    "privateKeyPath": null,
+    "passphrase": null,
+    "agent": null,
+    "allow": [".*\\.lua$"],
+    "ignore": [
+        "\\.vscode",
+        "\\.git",
+        "\\.DS_Store",
+        "\\lua/.snippets."
+    ],
+    "generatedFiles": {
+        "extensionsToInclude": [
+            ""
+        ],
+        "path": ""
+    }
+}

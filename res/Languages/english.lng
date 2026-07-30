@@ -1,0 +1,616 @@
+##LANGUAGE_NAME       : English
+##LANGUAGE_CODE       : en
+##TRANSLATOR          : Katope(DeepL)
+##TRANSLATION_VERSION : 2.3.2
+Open Diamond
+Notice
+Controls
+Trigger
+Open Config
+Enable
+Disable
+Combat
+AimAssist
+Player Only
+Prioritize Angle
+Detection Range
+Detection Angle
+Speed
+Height Offset
+AimBot
+Player Only
+Range
+AntiKB
+AutoArmor
+AutoDisconnect
+HP Threshold
+AutoGapple
+AutoWeapon
+BowAimBot
+Player Only
+Always Max Charge Angle
+Detection Angle
+Criticals
+EasyHitArrow
+FastAction
+FastBow
+Interval
+Volume
+FastUse
+GuardAttack
+InfinityAura
+Interval
+KauraV4
+Background Color
+Text Color
+Rounding
+KillAura
+Prioritize Angle
+Detection Range
+Detection Angle
+Height Offset
+Interval
+Attack players
+Attack mobs
+Attack monsters
+Attack non LivingEntity
+MultiAura
+Interval
+Max distance
+Attack players
+Attack mobs
+Attack monsters
+Attack non LivingEntity
+MultiBow
+Auto Refill
+Reach
+Reach Distance
+Riptide
+TargetStrafe
+Detection Range
+Strafe Range
+Speed
+TriggerBot
+Movement
+AirJump
+AntiHazard
+AutoJump
+AutoSprint
+Bhop
+Blink
+BoatFly
+ClickTP
+Play sound
+Max distance
+FastBridge
+FastFall
+FastLadders
+Fly
+Freecam
+HighJump
+InventoryWalk
+Jesus
+Jetpack
+NoClip
+NoFallDamage
+NoSlow
+NoWeb
+PacketSneak
+PacketSwim
+Parkour
+SafeWalk
+Speed
+Spider
+Step
+Yaw
+Render
+ArmorHUD
+BetterNameTag
+HPIndicator
+WallPenetration
+Invisible
+Show Player Equipment
+Show Entities
+Show Mobs (Deprecated)
+Show Mob Equipment
+Show Items
+Show Item Durability
+Show Other Entities
+Show Team Colors
+Chams
+ChangeFov
+ChestESP
+Box
+Tracer
+Color
+Chest
+Trapped Chest
+Ender Chest
+Shulker Box
+Minecart with Chest
+ChunkBorders
+Cosmetics
+CPS
+CustomSky
+Using this module may cause memory corruption and crashes.\nCrashes may occur immediately after loading a world, when opening the pause menu,\nor frequently for no apparent reason—these issues are caused by the custom sky.\nTo avoid this problem, it is strongly recommended to use images smaller than 500KB.\nIf you understand the risks and still wish to use this feature,\nplace day.png and night.png in sd:/OpenDiamond/custom_sky/ and restart OpenDiamond.
+ESP
+Box
+Tracer
+Color
+Player
+Mob
+Monster
+FPS
+MemoryUsage
+PlayerCamera
+Previous Player
+Next Player
+ImageDisplay
+Fullbright
+HDItems
+HitBox
+HPIndicator
+KeyStrokes
+LevelNorm
+Minimap
+NameTag
+NoFire
+NoFog
+NoHurtCam
+NoDynamicFOV
+Warning
+FOV may glitch with NoDynamicFov. Toggle again to fix.
+NoMCFont
+NoParticle
+NoTexture
+ItemPhysic
+NoTotemAnim
+Position
+Rader
+RoleIcon
+Shader
+SkinSizeChange
+TimeChanger
+Time
+Ticks
+Moon Phase
+Default
+Full Moon
+Waning Gibbous
+Last Quarter
+Waning Crescent
+New Moon
+Waxing Crescent
+First Quarter
+Waxing Gibbous
+TrueSight
+ViewDistance
+WeatherChanger
+Rain
+Thunder
+XRay
+Zoom
+Immobilize
+Overlay Priority
+In the free edition, the settings\nare reset every minute after being changed.
+Item
+This module cannot be used in minigames
+AutoTools
+ChestSteal
+ClearInventory
+CraftEverything
+CreateItem
+DropStack
+FastCraft
+InstantArming
+ItemCopy
+Item copied
+Item pasted
+ItemStack
+ReplaceDamage
+ReplaceId
+ShowItemID
+SortInventory
+SwapOffHand
+World
+3DArt
+Put the .vox file in sd:/OpenDiamond/3d_art.
+AntiCommands
+AntiKick
+Kick detected!
+Reason
+FastNuker
+HarvestWithEase
+Nuker
+PixelArt
+Put the image in sd:/OpenDiamond/pixel_art.\nNote that one pixel is one block, so be careful with the size of the image.
+WorldEdit
+NBT Edit
+Create
+Edit
+Add
+Delete
+Save
+Selected
+no name
+Add New Tag
+Edit Tag
+Tag Name
+Tag Type
+List Content Type
+Value
+Cancel
+Tag limit reached.
+Upgrade to add more tags.
+Copy
+Cut
+Paste
+Clipboard
+Bookmarks
+Bookmark
+Unmark
+Rename
+Remove
+Name
+Close
+SignEditor
+Misc
+AlwaysScoreCheck
+AudioPlayer
+Hear Yourself
+Play to Others
+Play at my position
+Advanced Mode
+Please put the .midi file in sd:/OpenDiamond/auidio. \nIf the SD card is not inserted, it cannot be used.
+Update
+No .mid/.midi files in OpenDiamond/audio/
+select midi
+Load MIDI
+MIDI Loaded!
+Resume
+Pause
+Stop
+Play
+Playbook Progress
+BPM: 
+Format: %d, Tracks: %d, Events: %zu
+Loop
+Volume
+AutoFish
+Catch delay
+Retry delay
+Auto stop
+Stops auto-fishing before the rod breaks.
+FOFBypass
+MiniGameStart
+You must be in the world.
+MGSwapSkin
+MicMute
+MiiChanger
+ModuleList
+Filter
+NNIDChanger
+NoCensored
+RoleTag
+ToMenu
+UnlockDLC
+UnlockHome
+VoiceChanger
+VoteIncrease
+Vote Count
+Patch
+AntiCrashArrow
+AntiCrashDispenser
+AntiCrashFish
+AntiCrashPacket
+AntiCrashSkin
+AntiCrashSkull
+AntiCrashSpawner
+AntiCrashTP
+Invalid teleport detected.
+AntiCrashWithGolem
+AntiPistonsDoorBugs
+FixCraftPacket
+FixDoubleSlab
+FixSplashPotion
+FixTradePacket
+AntiInvalidVote
+NetworkProtect
+Server
+Amplified
+Scale
+BackCraft
+BackPack
+BetterHostOptions
+BlockPlacement
+CanKillCreative
+CustomCombo
+CustomItem
+EggDamage
+FishingRodDamage
+SnowballDamage
+DebugStick
+DisableBreakBlock
+DisableCraft
+DisableCreative
+DisablePotion
+DoubleDoors
+ExplosionSnowBall
+InfiniteEndurance
+InfinitePotionTime
+NestedShulker
+NoCustomSkin
+PlayerLimit
+PluginMenu
+ProjectilesBreak
+FreeArmorSlot
+FreeOffHand
+TNTBreakDisabled
+TumbleFireworks
+UnlockBlockLimit
+UnlockEnchantLimit
+UnlockMobLimit
+VeinMiner
+BedWarsPlugin
+TheBridgePlugin
+SignCommands
+Usage:
+gamemode <gamemode>
+give <item> [count] [damage]
+health <health>
+hunger <hunger>
+kill
+portal
+say <message>
+tp <x> <y> <z>
+In the free version, you can only use up to 3 sign commands.
+SignEditorPlugin
+SitPlugin
+CustomBattleLobby
+MidGameJoin
+Message
+send message
+Reply to 
+replied to
+:
+Player
+Current Players
+Met Players
+Temporarily Ban Players
+Ban Players
+IPBan Players
+Command
+Enchant
+ID
+Level
+Game Mode
+Survival
+Creative
+Adventure
+Spectator
+Lobby
+Give
+ID
+Count
+Damage
+Teleport
+Teleport to
+Teleport to this position
+Teleport here
+Set Spawnpoint
+Send Command
+Moderate
+Kick
+Temporarily Ban
+Ban
+IPBan
+Forced Kick
+Forced Temporarily Ban
+Forced Ban
+Forced IPBan
+Crash
+Crash Ban
+Crash IPBan
+{player} has been kicked
+{player} has been tmp banned
+{player} has been banned
+{player} has been IP banned
+{player} has been forcibly kicked
+{player} has been forcibly tmp banned
+{player} has been forcibly banned
+{player} has been forcibly IP banned
+{player} has been crashed
+{player} has been crash-banned
+{player} has been IP crash-banned
+{player} has been crash-banned and crashed
+{player} has been IP crash-banned and crashed
+Un Temporarily Ban
+Un Ban
+Un Crash Ban
+Un IPBan
+Un Crash IPBan
+Mute VC
+Friend
+Communicating with other client.
+Settings
+Customize your OpenDiamond
+Language
+Translator: 
+Version: 
+Input
+Main Menu
+Disable screen buttons
+Main menu button not set.
+A
+B
+X
+Y
+D-Pad Left
+D-Pad Right
+D-Pad Up
+D-Pad Down
+ZL
+ZR
+L
+R
+Start
+Select
+Home
+SYNC
+Right Stick
+Left Stick
+TV
+Right Stick Left
+Right Stick Right
+Right Stick Up
+Right Stick Down
+Left Stick Left
+Left Stick Right
+Left Stick Up
+Left Stick Down
+None
+Cancel
+Change
+Reset
+Clear
+Theme
+Base Theme
+Select Base Theme
+Accent Color
+Accent Color
+Custom Color
+Custom Color Picker
+Preview
+Preview Button
+Preview Toggle
+Preview Slider
+Reset to Default
+Misc
+Usage
+Redirect
+Do you want to open the guide website?\nOpening it will pause the game.
+Cancel
+Open
+About
+Shutdown
+Do you want to shut down?
+Reboot
+Restart Game
+Cancel
+Reply
+Replying
+Reply
+Send DM
+Send DM to
+DM from: 
+OpenDiamond Module Exception
+OpenDiamond Category Exception
+OpenDiamond Category Retry
+Category
+Module
+Stage
+Reason
+Unknown exception
+An exception occurred, so this module has been stopped.\n%s\nTouch to enable and retry. Long press/open-config action opens settings.
+Retrying after the previous exception stop.
+##STANDARD_PHRASE
+AF
+AFK
+AMA
+Are you okay?
+Bae
+BAN
+Be careful!
+BFF
+BRB
+Can I borrow some items?
+Can I invite a friend?
+Can I teleport to you?
+Can I use this place?
+Can you change the mode to Creative?
+Can you enable host options for me?
+Can you explain the rules of this world?
+Can you join voice chat?
+Can you make a potion?
+Can you send a friend request?
+Can you share some items with me?
+Can you tell me the coordinates?
+Cap
+DM
+DMs
+Do you need help with anything?
+Flex
+FOMO
+FYI
+GG
+GGWP
+GLHF
+Good evening!
+Good job! / Thank you for your hard work!
+Good morning!
+GTG
+HBD
+Hello!
+Help me!
+How are you?
+I’ll be away for a bit.
+I’ll help with building!
+I’m back!
+I’m ready!
+I’m sorry!
+ICYMI
+IDC
+IDK
+ILY
+IMO
+IRL
+Is there anything I can help with?
+JK
+L
+Let’s play again!
+Let’s try that again!
+LFG
+Lit
+LOL
+Nice to meet you!
+No Cap
+NP
+NPC
+NSFW
+OMG
+OOTD
+OP
+Please don’t attack me!
+Please give me permissions!
+Please teleport me!
+Please wait a moment.
+PWNED
+RNG
+ROFL
+Salty
+Shall we play together?
+SMH
+Sus
+TBH
+TBT
+Thank you very much!
+Thank you!
+That was helpful!
+That’s amazing!
+That’s nice!
+The enemy is here!
+TMI
+Vibe
+W
+Wait, please!
+Watch out for creepers!
+What are we building next?
+What are you doing now?
+What should we do next?
+What time will you log in?
+When shall we gather?
+Where are you right now?
+Where are you?
+WP
+YOLO
+This may cause performance issues.

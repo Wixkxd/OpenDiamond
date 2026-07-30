@@ -1,0 +1,63 @@
+{
+    "configurations": [
+        {
+            "name": "Win32",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "C:\\devkitPro\\portlibs\\ppc\\include",
+                "C:\\devkitPro\\portlibs\\ppc\\include\\freetype2",
+                "C:\\devkitPro\\portlibs\\ppc\\include\\mbedtls",
+                "C:\\devkitPro\\devkitPPC\\powerpc-eabi\\include",
+                "C:\\devkitPro\\devkitPPC\\powerpc-eabi\\include\\c++\\13.1.0",
+                "C:\\devkitPro\\libogc\\include",
+                "C:\\devkitPro\\wut\\include",
+                "C:\\devkitPro\\wut\\usr\\include\\mocha",
+                "C:\\devkitPro\\wups\\include",
+                "C:\\devkitPro\\wups\\include\\wups",
+                "C:\\devkitPro\\wums\\include",
+                "C:\\devkitPro\\wums\\include\\function_patcher",
+                "C:\\devkitPro\\wums\\include\\kernel"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ],
+            "windowsSdkVersion": "10.0.19041.0",
+            "compilerPath": "C:\\devkitPro\\msys2\\usr\\bin\\make.exe",
+            "intelliSenseMode": "gcc-arm",
+            "cStandard": "c17",
+            "cppStandard": "c++20",
+            "configurationProvider": "ms-vscode.makefile-tools"
+        },
+        {
+            "name": "Darwn",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${DEVKITPRO}/portlibs/ppc/include",
+                "${DEVKITPRO}/libogc/include",
+                "${DEVKITPRO}/wut/include",
+                "${DEVKITPRO}/wups/include",
+                "${DEVKITPRO}/wums/include",
+                "${DEVKITPPC}/powerpc-eabi/include"
+            ],
+            "cppStandard": "c++20",
+            "intelliSenseMode": "macos-gcc-arm64"
+        },
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${DEVKITPRO}/portlibs/ppc/include",
+                "${DEVKITPRO}/libogc/include",
+                "${DEVKITPRO}/wut/include",
+                "${DEVKITPRO}/wups/include",
+                "${DEVKITPRO}/wums/include",
+                "${DEVKITPPC}/powerpc-eabi/include"
+            ],
+            "cppStandard": "c++20",
+            "intelliSenseMode": "linux-gcc-x64"
+        }
+    ],
+    "version": 4
+}
