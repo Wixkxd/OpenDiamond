@@ -17,6 +17,16 @@ OpenDiamond は **Minecraft: Wii U Edition** 向けのオープンソース [WUP
 
 Minecraft 本体が持つゲームプレイ用ネットワーク機能(プレイヤー間のマルチプレイセッション)は、OpenDiamond が提供するホスト型サービスではなくゲーム自体の機能であるため、そのまま利用可能です。
 
+本プロジェクトには、[TCPGecko](https://github.com/wiiu-env/tcpgecko) 由来のローカル(コンソール上で完結する)低レベル・デバッグ関連コンポーネント(`src/tcpgecko`)も含まれています。これはカーネルシステムコール、ファイルシステム/文字列ヘルパー、GX2 テクスチャヘルパー、RPX/RPL メモリ領域サポート、例外/ブレークポイント/デバッグサポートをカバーします。これは上記で削除されたベンダー/ホスト型サービス通信とは異なるものです。これらはあくまでローカルなプロセス内ヘルパーであり、ネットワークリスナーやホスト型 TCPGecko サーバーではありません。
+
+## 製作者・コントリビューター
+
+OpenDiamond の作者・プロジェクトリーダーは **Katope**(プロジェクト/プラグイン作者、Lead Developer / UI Designer)です。プラグイン内の About/設定画面(`OpenDSettingsCategory::DrawAboutSettings()`)には、以下のクレジットも表示されます。
+
+- **Katope** — Lead Developer / UI Designer
+- **kaoru767** — Developer
+- **BeeSoup / Zora** — Developer
+
 ## 必要環境
 
 - `devkitPPC`、[WUT](https://github.com/devkitPro/wut)、[WiiUPluginSystem](https://github.com/wiiu-env/WiiUPluginSystem) を導入済みの devkitPro 環境、**または**
@@ -70,6 +80,7 @@ OpenDiamond 独自のソースコードは GPL-3.0-only の下でライセンス
 | [opengametools ogt_vox](https://github.com/jpaver/opengametools) | ボクセル(`.vox`)ファイルの読み書き | MIT |
 | [BS::thread_pool](https://github.com/bshoshany/thread-pool)(`src/libs/thread_pool.hpp`) | スレッドプール | MIT |
 | ハッシュ実装群(`src/libs/hash_lib`) | 各種ハッシュアルゴリズム | 個別ファイルの実装ごとに表記が異なる。各ファイルヘッダの注記を参照 |
+| TCPGecko 由来コンポーネント(`src/tcpgecko`) | ローカルなカーネルシステムコール、ファイルシステム/文字列ヘルパー、GX2 テクスチャヘルパー、RPX/RPL メモリ領域サポート、例外/ブレークポイント/デバッグサポート | 出所は各ファイルヘッダを参照。本プロジェクトではネットワークリスナーやホスト型 TCPGecko サーバーとしては動作しません |
 
 公開用バイナリリリース前に検証が必要な項目を含む、現時点での再配布レビュー一覧は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
 

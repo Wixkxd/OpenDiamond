@@ -17,6 +17,16 @@ This repository contains only local game and user-interface functionality. The f
 
 Minecraft's own in-game gameplay networking (multiplayer sessions between players) remains available, because it is part of the game itself, not an OpenDiamond hosted service.
 
+This project also includes local, on-console low-level and debugging components derived from [TCPGecko](https://github.com/wiiu-env/tcpgecko) (`src/tcpgecko`), covering kernel syscalls, filesystem/string helpers, GX2 texture helpers, RPX/RPL memory-area support, and exception/breakpoint/debug support. This is distinct from the removed vendor/hosted-service communication above: these are local, in-process helpers, not a network listener or hosted TCPGecko server.
+
+## Authors and contributors
+
+OpenDiamond is authored and led by **Katope** (project/plugin author, Lead Developer / UI Designer). The in-plugin About/settings screen (`OpenDSettingsCategory::DrawAboutSettings()`) also credits:
+
+- **Katope** — Lead Developer / UI Designer
+- **kaoru767** — Developer
+- **BeeSoup / Zora** — Developer
+
 ## Requirements
 
 - A devkitPro environment with `devkitPPC`, [WUT](https://github.com/devkitPro/wut), and [WiiUPluginSystem](https://github.com/wiiu-env/WiiUPluginSystem) installed, **or**
@@ -70,6 +80,7 @@ OpenDiamond's own source code is licensed under GPL-3.0-only. It builds on top o
 | [opengametools ogt_vox](https://github.com/jpaver/opengametools) | Voxel (`.vox`) file reading/writing | MIT |
 | [BS::thread_pool](https://github.com/bshoshany/thread-pool) (`src/libs/thread_pool.hpp`) | Thread pool | MIT |
 | Hash implementations (`src/libs/hash_lib`) | Various hash algorithms | Mixed; see individual file headers for each algorithm's notice |
+| TCPGecko-derived components (`src/tcpgecko`) | Local kernel syscalls, filesystem/string helpers, GX2 texture helpers, RPX/RPL memory-area support, and exception/breakpoint/debug support | See individual file headers for provenance; not a network listener or hosted TCPGecko server in this project |
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the current redistribution-review inventory, including items that require verification before publishing binary releases.
 
