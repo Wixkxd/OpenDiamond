@@ -21,8 +21,14 @@ jobs:
           sudo mount -o loop,uid=$(id -u),gid=$(id -g) /tmp/winfs.img /tmp/project
           cp -r . /tmp/project/
           find /tmp/project/src -type f \( -name "*.h" -o -name "*.hpp" -o -name "*.cpp" \) -exec sed -i 's|#include <libs/mc/network/server/MinecraftServer.hpp>|// removed missing header|g' {} +
-          sed -i 's|#include "module/server/.*|// removed missing server module|g' /tmp/project/src/opend/ui/minecraft/MCModules.h
-          sed -i 's|.*MCAmplified.*|// removed MCAmplified|g' /tmp/project/src/opend/ui/minecraft/MCModules.h
+          python3 -c '
+          import re
+          p = "/tmp/project/src/opend/ui/minecraft/MCModules.h"
+          txt = open(p).read()
+          txt = re.sub(r"#include\s+\"module/server/[^\"]+\"", "", txt)
+          txt = re.sub(r"new\s+MCAmplified\s*\([^)]*\)\s*,?", "", txt)
+          open(p, "w").write(txt)
+          '
 
       - name: Build with repository Dockerfile
         run: |
