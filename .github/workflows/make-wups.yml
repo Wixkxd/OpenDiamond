@@ -13,41 +13,36 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Patch missing server modules and mount Windows case-insensitive workspace
+      - name: Mount case-insensitive workspace and patch missing server modules
         run: |
-          find src -type f \( -name "*.h" -o -name "*.hpp" -o -name "*.cpp" \) -exec sed -i 's|#include <libs/mc/network/server/[^>]*>|// removed missing server header|g' {} +
-          python3 -c '
-          import re, glob
-          for path in [
-              "src/opend/ui/minecraft/MCModules.h",
-              "src/opend/ui/OpenDModules.hpp",
-          ]:
-              txt = open(path).read()
-              txt = re.sub(r"#include\s+\"module/server/[^\"]+\"", "", txt)
-              txt = re.sub(r"#include\s+\"module/misc/MCAlwaysScoreCheck\.h\"", "", txt)
-              txt = re.sub(r"new\s+MCAlwaysScoreCheck\s*\([^)]*\)\s*,?", "", txt)
-              txt = re.sub(r"new\s+OpenDCategory\s*\(\s*opend\s*,\s*\"Server\"[\s\S]*?\}\s*\)\s*,?", "", txt)
-              open(path, "w").write(txt)
-          p3 = "src/opend/ui/interfaces/category/OpenDPlayerCategory.cpp"
-          t3 = open(p3).read()
-          t3 = re.sub(r"(void\s+OpenDPlayerCategory::playerListModerate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }\n#endif\n", t3)
-          open(p3, "w").write(t3)
-          p4 = "src/opend/ui/minecraft/MCPlayerInfo.cpp"
-          t4 = open(p4).read()
-          t4 = re.sub(r"(mc_boost::shared_ptr<mc::ServerPlayer>\s+MCPlayerInfo::getServerPlayer\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return nullptr; }\n", t4)
-          open(p4, "w").write(t4)
-          for p in glob.glob("src/**/*", recursive=True):
-              if p.endswith((".cpp", ".h", ".hpp")):
-                  data = open(p, "rb").read()
-                  if b"MinecraftServer::getInstance" in data:
-                      data = re.sub(rb"[^\r\n]*MinecraftServer::getInstance[^\r\n]*", b"return;", data)
-                      open(p, "wb").write(data)
-          '
           truncate -s 2G /tmp/winfs.img
           mkfs.vfat -F 32 /tmp/winfs.img
           mkdir -p /tmp/project
           sudo mount -o loop,uid=$(id -u),gid=$(id -g) /tmp/winfs.img /tmp/project
           cp -r . /tmp/project/
+          python3 -c '
+          import os, re
+          for root, _, files in os.walk("/tmp/project/src"):
+              for fn in files:
+                  if fn.lower().endswith((".cpp", ".h", ".hpp")):
+                      p = os.path.join(root, fn)
+                      data = open(p, "rb").read()
+                      orig = data
+                      data = re.sub(rb"#include\s+<libs/mc/network/server/[^>]*>", b"// removed server header", data)
+                      data = re.sub(rb"[^\r\n]*MinecraftServer::getInstance[^\r\n]*", b"return;", data)
+                      if fn.lower() in ("mcmodules.h", "opendmodules.hpp"):
+                          data = re.sub(rb"#include\s+\"module/server/[^\"]+\"", b"", data)
+                          data = re.sub(rb"#include\s+\"module/misc/MCAlwaysScoreCheck\.h\"", b"", data)
+                          data = re.sub(rb"new\s+MCAlwaysScoreCheck\s*\([^)]*\)\s*,?", b"", data)
+                          data = re.sub(rb"new\s+OpenDCategory\s*\(\s*opend\s*,\s*\"Server\"[\s\S]*?\}\s*\)\s*,?", b"", data)
+                      if fn.lower() == "opendplayercategory.cpp":
+                          data = re.sub(rb"(void\s+OpenDPlayerCategory::playerListModerate\s*\([^)]*\)\s*\{)[\s\S]*", rb"\1 return; }\n#endif\n", data)
+                      if fn.lower() == "mcplayerinfo.cpp":
+                          data = re.sub(rb"(mc_boost::shared_ptr<mc::ServerPlayer>\s+MCPlayerInfo::getServerPlayer\s*\([^)]*\)\s*\{)[\s\S]*", rb"\1 return nullptr; }\n", data)
+                      if data != orig:
+                          print("Patched:", p)
+                          open(p, "wb").write(data)
+          '
 
       - name: Build with repository Dockerfile
         run: |
