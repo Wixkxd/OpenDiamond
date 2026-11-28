@@ -21,7 +21,7 @@ jobs:
           sudo mount -o loop,uid=$(id -u),gid=$(id -g) /tmp/winfs.img /tmp/project
           cp -r . /tmp/project/
           find /tmp/project/src -type f \( -name "*.h" -o -name "*.hpp" -o -name "*.cpp" \) -exec sed -i 's|#include <libs/mc/network/server/[^>]*>|// removed missing server header|g' {} +
-          sed -i 's|auto mcServer = mc::MinecraftServer::getInstance();|return;|g' /tmp/project/src/opend/ui/minecraft/MCPlayerTeam.cpp
+          sed -i 's|.*getInstance().*|return;|g' /tmp/project/src/opend/ui/minecraft/MCPlayerTeam.cpp
           python3 -c '
           import re
           for path in [
