@@ -33,6 +33,10 @@ jobs:
               txt = re.sub(r"new\s+MCAlwaysScoreCheck\s*\([^)]*\)\s*,?", "", txt)
               txt = re.sub(r"new\s+OpenDCategory\s*\(\s*opend\s*,\s*\"Server\"[\s\S]*?\}\s*\)\s*,?", "", txt)
               open(path, "w").write(txt)
+          p3 = "/tmp/project/src/opend/ui/interfaces/category/OpenDPlayerCategory.cpp"
+          t3 = open(p3).read()
+          t3 = re.sub(r"(void\s+OpenDPlayerCategory::playerListModerate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }", t3)
+          open(p3, "w").write(t3)
           '
 
       - name: Build with repository Dockerfile
