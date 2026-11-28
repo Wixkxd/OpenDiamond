@@ -41,6 +41,10 @@ jobs:
           t4 = open(p4).read()
           t4 = re.sub(r"(mc_boost::shared_ptr<mc::ServerPlayer>\s+MCPlayerInfo::getServerPlayer\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return nullptr; }\n", t4)
           open(p4, "w").write(t4)
+          p5 = "/tmp/project/src/opend/ui/minecraft/MCPlayerTeam.cpp"
+          t5 = open(p5).read()
+          t5 = re.sub(r"(void\s+MCPlayerTeam::SendMessage\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }\nvoid MCPlayerTeam::DivideIntoTeams(const std::vector<std::string>&, int, std::vector<MCPlayerInfo>&) { return; }\n", t5)
+          open(p5, "w").write(t5)
           '
 
       - name: Build with repository Dockerfile
