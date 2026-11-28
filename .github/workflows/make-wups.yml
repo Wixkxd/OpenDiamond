@@ -35,7 +35,7 @@ jobs:
               open(path, "w").write(txt)
           p3 = "/tmp/project/src/opend/ui/interfaces/category/OpenDPlayerCategory.cpp"
           t3 = open(p3).read()
-          t3 = re.sub(r"(void\s+OpenDPlayerCategory::playerListModerate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }", t3)
+          t3 = re.sub(r"(void\s+OpenDPlayerCategory::playerListModerate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }\n#endif\n", t3)
           open(p3, "w").write(t3)
           '
 
