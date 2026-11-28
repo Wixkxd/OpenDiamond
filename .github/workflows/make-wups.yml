@@ -22,7 +22,7 @@ jobs:
           cp -r . /tmp/project/
           python3 -c '
           import os, re
-          for root, _, files in os.walk("/tmp/project/src"):
+          for root, _, files in os.walk("/tmp/project"):
               for fn in files:
                   if fn.lower().endswith((".cpp", ".h", ".hpp")):
                       p = os.path.join(root, fn)
