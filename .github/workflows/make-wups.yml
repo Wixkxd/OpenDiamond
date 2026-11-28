@@ -1,0 +1,25 @@
+name: Make OpenDiamond WUPS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: wiiuenv/devkitppc:latest
+
+    steps:
+      - name: Checkout code and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Compile with make
+        run: make
+
+      - name: Upload compiled .wps plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenDiamond-Plugin
+          path: "**/*.wps"
