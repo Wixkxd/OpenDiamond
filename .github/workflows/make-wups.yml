@@ -13,16 +13,14 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Create Windows case-insensitive workspace and fix header
+      - name: Create Windows case-insensitive workspace and patch missing server header
         run: |
           truncate -s 2G /tmp/winfs.img
           mkfs.vfat -F 32 /tmp/winfs.img
           mkdir -p /tmp/project
           sudo mount -o loop,uid=$(id -u),gid=$(id -g) /tmp/winfs.img /tmp/project
           cp -r . /tmp/project/
-          REAL_PATH=$(cd /tmp/project/src && find libs/mc -iname "*minecraftserver*.h*" | head -n 1)
-          echo "Found header at: $REAL_PATH"
-          sed -i "s|libs/mc/network/server/MinecraftServer.hpp|$REAL_PATH|g" /tmp/project/src/opend/ui/minecraft/module/misc/MCAlwaysScoreCheck.h
+          find /tmp/project/src -type f \( -name "*.h" -o -name "*.hpp" -o -name "*.cpp" \) -exec sed -i 's|#include <libs/mc/network/server/MinecraftServer.hpp>|// removed missing header|g' {} +
 
       - name: Build with repository Dockerfile
         run: |
