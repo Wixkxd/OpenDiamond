@@ -13,7 +13,7 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Create Windows case-insensitive workspace and patch missing server header
+      - name: Create Windows case-insensitive workspace and patch missing server files
         run: |
           truncate -s 2G /tmp/winfs.img
           mkfs.vfat -F 32 /tmp/winfs.img
@@ -21,6 +21,8 @@ jobs:
           sudo mount -o loop,uid=$(id -u),gid=$(id -g) /tmp/winfs.img /tmp/project
           cp -r . /tmp/project/
           find /tmp/project/src -type f \( -name "*.h" -o -name "*.hpp" -o -name "*.cpp" \) -exec sed -i 's|#include <libs/mc/network/server/MinecraftServer.hpp>|// removed missing header|g' {} +
+          sed -i 's|#include "module/server/.*|// removed missing server module|g' /tmp/project/src/opend/ui/minecraft/MCModules.h
+          sed -i 's|.*MCAmplified.*|// removed MCAmplified|g' /tmp/project/src/opend/ui/minecraft/MCModules.h
 
       - name: Build with repository Dockerfile
         run: |
