@@ -23,22 +23,24 @@ jobs:
               for fn in files:
                   if fn.lower().endswith((".cpp", ".h", ".hpp")):
                       p = os.path.join(root, fn)
-                      data = open(p, "rb").read()
-                      orig = data
-                      data = re.sub(rb"#include\s+<libs/mc/network/server/[^>]*>", b"// removed server header", data)
-                      data = re.sub(rb".*MinecraftServer::getInstance.*", b"return;", data)
+                      raw = open(p, "rb").read()
+                      enc = "utf-16" if b"\x00" in raw[:100] else "utf-8"
+                      txt = raw.decode(enc, errors="ignore")
+                      orig = txt
+                      txt = re.sub(r"#include\s+<libs/mc/network/server/[^>]*>", "// removed server header", txt)
+                      txt = re.sub(r".*MinecraftServer::getInstance.*", "return;", txt)
                       if fn.lower() in ("mcmodules.h", "opendmodules.hpp"):
-                          data = re.sub(rb"#include\s+\"module/server/[^\"]+\"", b"", data)
-                          data = re.sub(rb"#include\s+\"module/misc/MCAlwaysScoreCheck\.h\"", b"", data)
-                          data = re.sub(rb"new\s+MCAlwaysScoreCheck\s*\([^)]*\)\s*,?", b"", data)
-                          data = re.sub(rb"new\s+OpenDCategory\s*\(\s*opend\s*,\s*\"Server\"[\s\S]*?\}\s*\)\s*,?", b"", data)
+                          txt = re.sub(r"#include\s+\"module/server/[^\"]+\"", "", txt)
+                          txt = re.sub(r"#include\s+\"module/misc/MCAlwaysScoreCheck\.h\"", "", txt)
+                          txt = re.sub(r"new\s+MCAlwaysScoreCheck\s*\([^)]*\)\s*,?", "", txt)
+                          txt = re.sub(r"new\s+OpenDCategory\s*\(\s*opend\s*,\s*\"Server\"[\s\S]*?\}\s*\)\s*,?", "", txt)
                       if fn.lower() == "opendplayercategory.cpp":
-                          data = re.sub(rb"(void\s+OpenDPlayerCategory::playerListModerate\s*\([^)]*\)\s*\{)[\s\S]*", rb"\1 return; }\n#endif\n", data)
+                          txt = re.sub(r"(void\s+OpenDPlayerCategory::playerListModerate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }\n#endif\n", txt)
                       if fn.lower() == "mcplayerinfo.cpp":
-                          data = re.sub(rb"(mc_boost::shared_ptr<mc::ServerPlayer>\s+MCPlayerInfo::getServerPlayer\s*\([^)]*\)\s*\{)[\s\S]*", rb"\1 return nullptr; }\n", data)
-                      if data != orig:
-                          print("Patched:", p)
-                          open(p, "wb").write(data)
+                          txt = re.sub(r"(mc_boost::shared_ptr<mc::ServerPlayer>\s+MCPlayerInfo::getServerPlayer\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return nullptr; }\n", txt)
+                      if txt != orig:
+                          print("Patched:", p, enc)
+                          open(p, "w", encoding="utf-8").write(txt)
           '
           truncate -s 2G /tmp/winfs.img
           mkfs.vfat -F 32 /tmp/winfs.img
