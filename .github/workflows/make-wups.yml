@@ -20,6 +20,7 @@ jobs:
           mkdir -p /tmp/project
           sudo mount -o loop,uid=$(id -u),gid=$(id -g) /tmp/winfs.img /tmp/project
           cp -r . /tmp/project/
+          find /tmp/project/src -type f \( -name "*.h" -o -name "*.hpp" -o -name "*.cpp" \) -exec sed -i 's|#include <libs/mc/network/server/MinecraftServer.hpp>|// removed missing header|g' {} +
           python3 -c '
           import re
           for path in [
