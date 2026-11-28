@@ -13,11 +13,12 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Mount project as case-insensitive (Windows-style)
+      - name: Create Windows case-insensitive workspace
         run: |
-          sudo apt-get update && sudo apt-get install -y ciopfs
-          mkdir -p /tmp/lower /tmp/project
-          ciopfs /tmp/lower /tmp/project
+          truncate -s 2G /tmp/winfs.img
+          mkfs.vfat -F 32 /tmp/winfs.img
+          mkdir -p /tmp/project
+          sudo mount -o loop,uid=$(id -u),gid=$(id -g) /tmp/winfs.img /tmp/project
           cp -r . /tmp/project/
 
       - name: Build with repository Dockerfile
@@ -25,8 +26,13 @@ jobs:
           docker build -t opendiamond-build .
           docker run --rm -v "/tmp/project:/project" opendiamond-build make
 
-      - name: Upload compiled .wps plugin
+      - name: Copy output and upload .wps plugin
+        run: |
+          mkdir -p output
+          find /tmp/project -name "*.wps" -exec cp {} output/ \;
+
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: OpenDiamond-Plugin
-          path: "/tmp/project/**/*.wps"
+          path: output/*.wps
