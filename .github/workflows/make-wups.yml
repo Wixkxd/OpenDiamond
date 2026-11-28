@@ -13,21 +13,25 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Create Windows case-insensitive workspace and patch missing server files
+      - name: Create Windows case-insensitive workspace and disable missing server modules
         run: |
           truncate -s 2G /tmp/winfs.img
           mkfs.vfat -F 32 /tmp/winfs.img
           mkdir -p /tmp/project
           sudo mount -o loop,uid=$(id -u),gid=$(id -g) /tmp/winfs.img /tmp/project
           cp -r . /tmp/project/
-          find /tmp/project/src -type f \( -name "*.h" -o -name "*.hpp" -o -name "*.cpp" \) -exec sed -i 's|#include <libs/mc/network/server/MinecraftServer.hpp>|// removed missing header|g' {} +
           python3 -c '
           import re
-          p = "/tmp/project/src/opend/ui/minecraft/MCModules.h"
-          txt = open(p).read()
-          txt = re.sub(r"#include\s+\"module/server/[^\"]+\"", "", txt)
-          txt = re.sub(r"new\s+MCAmplified\s*\([^)]*\)\s*,?", "", txt)
-          open(p, "w").write(txt)
+          for path in [
+              "/tmp/project/src/opend/ui/minecraft/MCModules.h",
+              "/tmp/project/src/opend/ui/OpenDModules.hpp",
+          ]:
+              txt = open(path).read()
+              txt = re.sub(r"#include\s+\"module/server/[^\"]+\"", "", txt)
+              txt = re.sub(r"#include\s+\"module/misc/MCAlwaysScoreCheck\.h\"", "", txt)
+              txt = re.sub(r"new\s+MCAlwaysScoreCheck\s*\([^)]*\)\s*,?", "", txt)
+              txt = re.sub(r"new\s+OpenDCategory\s*\(\s*opend\s*,\s*\"Server\"[\s\S]*?\}\s*\)\s*,?", "", txt)
+              open(path, "w").write(txt)
           '
 
       - name: Build with repository Dockerfile
