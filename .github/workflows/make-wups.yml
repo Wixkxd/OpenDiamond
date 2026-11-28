@@ -13,13 +13,20 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Mount project as case-insensitive (Windows-style)
+        run: |
+          sudo apt-get update && sudo apt-get install -y ciopfs
+          mkdir -p /tmp/lower /tmp/project
+          ciopfs /tmp/lower /tmp/project
+          cp -r . /tmp/project/
+
       - name: Build with repository Dockerfile
         run: |
           docker build -t opendiamond-build .
-          docker run --rm -v "$PWD:/project" opendiamond-build make
+          docker run --rm -v "/tmp/project:/project" opendiamond-build make
 
       - name: Upload compiled .wps plugin
         uses: actions/upload-artifact@v4
         with:
           name: OpenDiamond-Plugin
-          path: "**/*.wps"
+          path: "/tmp/project/**/*.wps"
