@@ -15,6 +15,12 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Install WiiUPluginSystem (WUPS)
+        run: |
+          git clone https://github.com /tmp/wups
+          make -C /tmp/wups
+          make -C /tmp/wups install
+
       - name: Compile with make
         run: make
 
