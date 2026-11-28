@@ -6,23 +6,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: wiiuenv/devkitppc:latest
 
     steps:
-      - name: Checkout code and submodules
+      - name: Checkout code
         uses: actions/checkout@v4
         with:
           submodules: recursive
 
-      - name: Install WiiUPluginSystem (WUPS)
+      - name: Build with repository Dockerfile
         run: |
-          git clone https://github.com /tmp/wups
-          make -C /tmp/wups
-          make -C /tmp/wups install
-
-      - name: Compile with make
-        run: make
+          docker build -t opendiamond-build .
+          docker run --rm -v "$PWD:/project" opendiamond-build make
 
       - name: Upload compiled .wps plugin
         uses: actions/upload-artifact@v4
