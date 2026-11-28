@@ -39,6 +39,8 @@ jobs:
                           txt = "#include \"MCPlayerTeam.h\"\nvoid MCPlayerTeam::SendMessage(const std::string&) {}\nvoid MCPlayerTeam::DivideIntoTeams(const std::vector<std::string>&, int, std::vector<MCPlayerInfo>) {}\n"
                       if fn.lower() == "mcserverblockapi.cpp":
                           txt = "#include \"MCServerBlockAPI.h\"\nvoid MCServerBlockAPI::ProcessServerBlock(ThreadData*, mc::BlockPos, mc::BlockPos, SeverBlockIfFunc, SeverBlockSendFunc) {}\n"
+                      if fn.lower() == "mcchatpackethandlepatch.cpp":
+                          txt = re.sub(r"(void\s+MCChatPacketHandleUpdate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }\n", txt)
                       if txt != orig:
                           print("Patched:", p)
                           open(p, "w", encoding="utf-8").write(txt)
