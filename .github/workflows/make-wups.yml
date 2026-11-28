@@ -39,7 +39,7 @@ jobs:
           open(p3, "w").write(t3)
           p4 = "/tmp/project/src/opend/ui/minecraft/MCPlayerInfo.cpp"
           t4 = open(p4).read()
-          t4 = re.sub(r"(mc_boost::shared_ptr<mc::ServerPlayer>\s+MCPlayerInfo::getServerPlayer\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return nullptr; }\n#endif\n", t4)
+          t4 = re.sub(r"(mc_boost::shared_ptr<mc::ServerPlayer>\s+MCPlayerInfo::getServerPlayer\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return nullptr; }\n", t4)
           open(p4, "w").write(t4)
           '
 
