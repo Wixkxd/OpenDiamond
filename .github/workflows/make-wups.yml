@@ -13,16 +13,13 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Mount case-insensitive workspace and patch missing server modules
+      - name: Patch missing server modules and mount case-insensitive workspace
         run: |
-          truncate -s 2G /tmp/winfs.img
-          mkfs.vfat -F 32 /tmp/winfs.img
-          mkdir -p /tmp/project
-          sudo mount -o loop,uid=$(id -u),gid=$(id -g) /tmp/winfs.img /tmp/project
-          cp -r . /tmp/project/
           python3 -c '
           import os, re
-          for root, _, files in os.walk("/tmp/project"):
+          for root, _, files in os.walk("."):
+              if ".git" in root:
+                  continue
               for fn in files:
                   if fn.lower().endswith((".cpp", ".h", ".hpp")):
                       p = os.path.join(root, fn)
@@ -43,6 +40,11 @@ jobs:
                           print("Patched:", p)
                           open(p, "wb").write(data)
           '
+          truncate -s 2G /tmp/winfs.img
+          mkfs.vfat -F 32 /tmp/winfs.img
+          mkdir -p /tmp/project
+          sudo mount -o loop,uid=$(id -u),gid=$(id -g) /tmp/winfs.img /tmp/project
+          cp -r . /tmp/project/
 
       - name: Build with repository Dockerfile
         run: |
