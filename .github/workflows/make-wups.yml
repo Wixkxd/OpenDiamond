@@ -21,37 +21,39 @@ jobs:
               if ".git" in root:
                   continue
               for fn in files:
-                  if fn.lower().endswith((".cpp", ".h", ".hpp")):
-                      p = os.path.join(root, fn)
-                      txt = open(p, "r", encoding="utf-8", errors="ignore").read()
-                      orig = txt
-                      has_srv = bool(re.search(r"libs/mc/network/server/|MinecraftServer::getInstance|mc::PlayerList", txt))
-                      txt = re.sub(r"#include\s+<libs/mc/network/server/[^>]*>", "// removed server header", txt)
-                      if fn.lower() in ("mcmodules.h", "opendmodules.hpp"):
-                          txt = re.sub(r"#include\s+\"module/server/[^\"]+\"", "", txt)
-                          txt = re.sub(r"#include\s+\"module/misc/MCAlwaysScoreCheck\.h\"", "", txt)
-                          txt = re.sub(r"new\s+MCAlwaysScoreCheck\s*\([^)]*\)\s*,?", "", txt)
-                          txt = re.sub(r"new\s+OpenDCategory\s*\(\s*opend\s*,\s*\"Server\"[\s\S]*?\}\s*\)\s*,?", "", txt)
-                      elif fn.lower() == "opendplayercategory.cpp":
-                          txt = re.sub(r"(void\s+OpenDPlayerCategory::playerListModerate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }\n#endif\n", txt)
-                      elif fn.lower() == "mcplayerinfo.cpp":
-                          txt = re.sub(r"(mc_boost::shared_ptr<mc::ServerPlayer>\s+MCPlayerInfo::getServerPlayer\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return nullptr; }\n", txt)
-                      elif fn.lower() == "mcplayerteam.cpp":
-                          txt = "#include \"MCPlayerTeam.h\"\nvoid MCPlayerTeam::SendMessage(const std::string&) {}\nvoid MCPlayerTeam::DivideIntoTeams(const std::vector<std::string>&, int, std::vector<MCPlayerInfo>) {}\n"
-                      elif fn.lower() == "mcserverblockapi.cpp":
-                          txt = "#include \"MCServerBlockAPI.h\"\nvoid MCServerBlockAPI::ProcessServerBlock(ThreadData*, mc::BlockPos, mc::BlockPos, SeverBlockIfFunc, SeverBlockSendFunc) {}\n"
-                      elif fn.lower() == "mcchatpackethandlepatch.cpp":
-                          txt = re.sub(r"(void\s+MCChatPacketHandleUpdate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }\n", txt)
-                      elif fn.lower() == "mcuidbannedpatch.h":
-                          txt = "#pragma once\ninline void MCUIdBannedPatch() {}\n"
-                      elif fn.lower() == "mcuidbannedpatch.cpp":
-                          txt = "#include \"MCUIdBannedPatch.h\"\n"
-                      elif has_srv and fn.lower().endswith(".cpp"):
-                          txt = re.sub(r"(void\s+[\w:~]+\s*\([^;{}]*\)\s*\{)", r"\1 return;", txt)
-                          txt = re.sub(r"(bool\s+[\w:~]+\s*\([^;{}]*\)\s*\{)", r"\1 return false;", txt)
-                      if txt != orig:
-                          print("Patched:", p)
-                          open(p, "w", encoding="utf-8").write(txt)
+                  low = fn.lower()
+                  if not low.endswith((".cpp", ".h", ".hpp")):
+                      continue
+                  p = os.path.join(root, fn)
+                  txt = open(p, "r", encoding="utf-8", errors="ignore").read()
+                  orig = txt
+                  has_srv = bool(re.search(r"libs/mc/network/server/|MinecraftServer::getInstance|mc::PlayerList", txt))
+                  txt = re.sub(r"#include\s+<libs/mc/network/server/[^>]*>", "// removed server header", txt)
+                  if low in ("mcmodules.h", "opendmodules.hpp"):
+                      txt = re.sub(r"#include\s+\"module/server/[^\"]+\"", "", txt)
+                      txt = re.sub(r"#include\s+\"module/misc/MCAlwaysScoreCheck\.h\"", "", txt)
+                      txt = re.sub(r"new\s+MCAlwaysScoreCheck\s*\([^)]*\)\s*,?", "", txt)
+                      txt = re.sub(r"new\s+OpenDCategory\s*\(\s*opend\s*,\s*\"Server\"[\s\S]*?\}\s*\)\s*,?", "", txt)
+                  if low == "opendplayercategory.cpp":
+                      txt = re.sub(r"(void\s+OpenDPlayerCategory::playerListModerate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }\n#endif\n", txt)
+                  if low == "mcplayerinfo.cpp":
+                      txt = re.sub(r"(mc_boost::shared_ptr<mc::ServerPlayer>\s+MCPlayerInfo::getServerPlayer\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return nullptr; }\n", txt)
+                  if low == "mcplayerteam.cpp":
+                      txt = "#include \"MCPlayerTeam.h\"\nvoid MCPlayerTeam::SendMessage(const std::string&) {}\nvoid MCPlayerTeam::DivideIntoTeams(const std::vector<std::string>&, int, std::vector<MCPlayerInfo>) {}\n"
+                  if low == "mcserverblockapi.cpp":
+                      txt = "#include \"MCServerBlockAPI.h\"\nvoid MCServerBlockAPI::ProcessServerBlock(ThreadData*, mc::BlockPos, mc::BlockPos, SeverBlockIfFunc, SeverBlockSendFunc) {}\n"
+                  if low == "mcchatpackethandlepatch.cpp":
+                      txt = re.sub(r"(void\s+MCChatPacketHandleUpdate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }\n", txt)
+                  if low == "mcuidbannedpatch.h":
+                      txt = "#pragma once\ninline void MCUIdBannedPatch() {}\n"
+                  if low == "mcuidbannedpatch.cpp":
+                      txt = "#include \"MCUIdBannedPatch.h\"\n"
+                  if has_srv and low.endswith(".cpp") and low not in ("opendplayercategory.cpp", "mcplayerinfo.cpp", "mcplayerteam.cpp", "mcserverblockapi.cpp", "mcchatpackethandlepatch.cpp", "mcuidbannedpatch.cpp"):
+                      txt = re.sub(r"(void\s+[\w:~]+\s*\([^;{}]*\)\s*\{)", r"\1 return;", txt)
+                      txt = re.sub(r"(bool\s+[\w:~]+\s*\([^;{}]*\)\s*\{)", r"\1 return false;", txt)
+                  if txt != orig:
+                      print("Patched:", p)
+                      open(p, "w", encoding="utf-8").write(txt)
           '
           truncate -s 2G /tmp/winfs.img
           mkfs.vfat -F 32 /tmp/winfs.img
