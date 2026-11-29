@@ -13,7 +13,7 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Patch all missing server dependencies in one pass
+      - name: Patch missing server dependencies and mount workspace
         run: |
           python3 -c '
           import os, re
@@ -27,7 +27,6 @@ jobs:
                   p = os.path.join(root, fn)
                   txt = open(p, "r", encoding="utf-8", errors="ignore").read()
                   orig = txt
-                  has_srv = bool(re.search(r"libs/mc/network/server/|MinecraftServer::getInstance|mc::PlayerList", txt))
                   txt = re.sub(r"#include\s+<libs/mc/network/server/[^>]*>", "// removed server header", txt)
                   if low in ("mcmodules.h", "opendmodules.hpp"):
                       txt = re.sub(r"#include\s+\"module/server/[^\"]+\"", "", txt)
@@ -44,17 +43,12 @@ jobs:
                       txt = "#include \"MCServerBlockAPI.h\"\nvoid MCServerBlockAPI::ProcessServerBlock(ThreadData*, mc::BlockPos, mc::BlockPos, SeverBlockIfFunc, SeverBlockSendFunc) {}\n"
                   if low == "mcchatpackethandlepatch.cpp":
                       txt = re.sub(r"(void\s+MCChatPacketHandleUpdate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }\n", txt)
-                  if low == "mcuidbannedpatch.h":
-                      txt = "#pragma once\ninline void MCUIdBannedPatch() {}\n"
-                  if low == "mcuidbannedpatch.cpp":
-                      txt = "#include \"MCUIdBannedPatch.h\"\n"
-                  if has_srv and low.endswith(".cpp") and low not in ("opendplayercategory.cpp", "mcplayerinfo.cpp", "mcplayerteam.cpp", "mcserverblockapi.cpp", "mcchatpackethandlepatch.cpp", "mcuidbannedpatch.cpp"):
-                      txt = re.sub(r"(void\s+[\w:~]+\s*\([^;{}]*\)\s*\{)", r"\1 return;", txt)
-                      txt = re.sub(r"(bool\s+[\w:~]+\s*\([^;{}]*\)\s*\{)", r"\1 return false;", txt)
                   if txt != orig:
-                      print("Patched:", p)
                       open(p, "w", encoding="utf-8").write(txt)
           '
+          find src -iname "MCUIdBannedPatch.h" -exec bash -c 'echo "#pragma once" > "$1"; echo "inline void MCUIdBannedPatch() {}" >> "$1"' _ {} \;
+          find src -iname "MCUIdBannedPatch.cpp" -exec bash -c 'echo "#include \"MCUIdBannedPatch.h\"" > "$1"' _ {} \;
+          grep -rnE "libs/mc/network/server/|MinecraftServer::getInstance|mc::PlayerList" src || true
           truncate -s 2G /tmp/winfs.img
           mkfs.vfat -F 32 /tmp/winfs.img
           mkdir -p /tmp/project
