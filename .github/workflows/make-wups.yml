@@ -45,7 +45,7 @@ jobs:
                   if low == "mcchatpackethandlepatch.cpp":
                       txt = re.sub(r"(void\s+MCChatPacketHandleUpdate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }\n", txt)
                   if low == "mcxuidbannedpatch.h":
-                      txt = "#pragma once\ninline void MCXuidBannedPatch() {}\n"
+                      txt = "#pragma once\ninline void MCXuidBannedPatch() {}\ntemplate<typename T> inline void MCSetPatchBannedPlayerInfo(T*) {}\ntemplate<typename T> inline void MCSetPatchIPBannedPlayerInfo(T*) {}\n"
                   if low == "mcxuidbannedpatch.cpp":
                       txt = "#include \"MCXuidBannedPatch.h\"\n"
                   if txt != orig:
