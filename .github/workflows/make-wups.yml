@@ -17,7 +17,7 @@ jobs:
         run: |
           python3 -c '
           import os, re
-          for root, _, files in os.walk("."):
+          for root, _, files in os.walk(".", followlinks=True):
               if ".git" in root:
                   continue
               for fn in files:
@@ -46,14 +46,13 @@ jobs:
                   if txt != orig:
                       open(p, "w", encoding="utf-8").write(txt)
           '
-          find src -iname "MCUIdBannedPatch.h" -exec bash -c 'echo "#pragma once" > "$1"; echo "inline void MCUIdBannedPatch() {}" >> "$1"' _ {} \;
-          find src -iname "MCUIdBannedPatch.cpp" -exec bash -c 'echo "#include \"MCUIdBannedPatch.h\"" > "$1"' _ {} \;
-          grep -rnE "libs/mc/network/server/|MinecraftServer::getInstance|mc::PlayerList" src || true
+          printf '#pragma once\ninline void MCUIdBannedPatch() {}\n' > src/opend/ui/minecraft/hook/MCUIdBannedPatch.h
+          printf '#include "MCUIdBannedPatch.h"\n' > src/opend/ui/minecraft/hook/MCUIdBannedPatch.cpp
           truncate -s 2G /tmp/winfs.img
           mkfs.vfat -F 32 /tmp/winfs.img
           mkdir -p /tmp/project
           sudo mount -o loop,uid=$(id -u),gid=$(id -g) /tmp/winfs.img /tmp/project
-          cp -r . /tmp/project/
+          cp -rL . /tmp/project/
 
       - name: Build with repository Dockerfile
         run: |
