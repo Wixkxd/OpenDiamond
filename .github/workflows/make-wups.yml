@@ -46,8 +46,8 @@ jobs:
                   if txt != orig:
                       open(p, "w", encoding="utf-8").write(txt)
           '
-          printf '#pragma once\ninline void MCUIdBannedPatch() {}\n' > src/opend/ui/minecraft/hook/MCUIdBannedPatch.h
-          printf '#include "MCUIdBannedPatch.h"\n' > src/opend/ui/minecraft/hook/MCUIdBannedPatch.cpp
+          find -L . -iname "mcuidbannedpatch.h" -exec sh -c 'printf "#pragma once\ninline void MCUIdBannedPatch() {}\n" > "$1"' _ {} \;
+          find -L . -iname "mcuidbannedpatch.cpp" -exec sh -c 'printf "#include \"MCUIdBannedPatch.h\"\n" > "$1"' _ {} \;
           truncate -s 2G /tmp/winfs.img
           mkfs.vfat -F 32 /tmp/winfs.img
           mkdir -p /tmp/project
