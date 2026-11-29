@@ -25,6 +25,7 @@ jobs:
                   if not low.endswith((".cpp", ".h", ".hpp")):
                       continue
                   p = os.path.join(root, fn)
+                  os.chmod(p, 0o644)
                   txt = open(p, "r", encoding="utf-8", errors="ignore").read()
                   orig = txt
                   txt = re.sub(r"#include\s+<libs/mc/network/server/[^>]*>", "// removed server header", txt)
@@ -43,11 +44,13 @@ jobs:
                       txt = "#include \"MCServerBlockAPI.h\"\nvoid MCServerBlockAPI::ProcessServerBlock(ThreadData*, mc::BlockPos, mc::BlockPos, SeverBlockIfFunc, SeverBlockSendFunc) {}\n"
                   if low == "mcchatpackethandlepatch.cpp":
                       txt = re.sub(r"(void\s+MCChatPacketHandleUpdate\s*\([^)]*\)\s*\{)[\s\S]*", r"\1 return; }\n", txt)
+                  if low == "mcuidbannedpatch.h":
+                      txt = "#pragma once\ninline void MCUIdBannedPatch() {}\n"
+                  if low == "mcuidbannedpatch.cpp":
+                      txt = "#include \"MCUIdBannedPatch.h\"\n"
                   if txt != orig:
                       open(p, "w", encoding="utf-8").write(txt)
           '
-          find -L . -iname "mcuidbannedpatch.h" -exec sh -c 'printf "#pragma once\ninline void MCUIdBannedPatch() {}\n" > "$1"' _ {} \;
-          find -L . -iname "mcuidbannedpatch.cpp" -exec sh -c 'printf "#include \"MCUIdBannedPatch.h\"\n" > "$1"' _ {} \;
           truncate -s 2G /tmp/winfs.img
           mkfs.vfat -F 32 /tmp/winfs.img
           mkdir -p /tmp/project
